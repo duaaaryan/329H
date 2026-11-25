@@ -3,16 +3,19 @@ import os
 import tempfile
 import sys
 import resource
-
+from concurrent.futures import ThreadPoolExecutor, as_completed
 MAX_MEM = 2 * 1024 * 1024 * 1024 # bytes -> GB
 WALL_TIMEOUT = 6 # seconds
 CPU_TIMEOUT = 5 # 5 seconds
 
 
 def _set_limits(max_mem_bytes, max_cpu_sec):
+    # resource.setrlimit(resource.RLIMIT_AS, (max_mem_bytes, max_mem_bytes))
+    # resource.setrlimit(resource.RLIMIT_CPU, (max_cpu_sec, max_cpu_sec))
     return
 
-def run_one(code, setup, tests):
+def run_one(item):
+    code, setup, tests = item
     # First make temp folder to run this subprocess:
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_file = os.path.join(temp_dir, "setup.py")
@@ -45,17 +48,28 @@ def run_one(code, setup, tests):
             return e.stderr.decode("utf-8")
     return "pass"
 
+def run_batch(batch):
+    # Have to run in parallel -> ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=56) as executor: # A100 has 64 threads
+        results = {executor.submit(run_one, item): item for item in batch}
+        
+        for future in as_completed(results):
+            item = results[future]
+            result = future.result()
+            results[item] = result
+
+    return results
 
 # if __name__ == "__main__":
 #     # Have to use triple quotes to avoid indent issues.
-#     setup = """\
-# import sys
-# sys.path.append(".")
-# """
-#     tests = """\
-# import unittest
-# """
-#     code = """\
-# print("Hello, World!")
-# """
-#     print(run_one(code, setup, tests))
+#     # simulate a batch of 10 codes.
+#     batch = [
+#         ("print('Hello, World!')", "", ""),
+#         ("iop('Hello, World!')", "", ""), 
+#         ("po[print('Hello, World!')", "", ""),
+#         ("prinioppit('Hello, World!')", "", ""),
+#         ("print(2+8)", "", ""),
+#         # do smth else now
+#     ]
+#     print(run_batch(batch)) 
