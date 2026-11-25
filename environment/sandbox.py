@@ -4,7 +4,7 @@ import tempfile
 import sys
 import resource
 from concurrent.futures import ThreadPoolExecutor, as_completed
-MAX_MEM = 2 * 1024 * 1024 * 1024 # bytes -> GB
+MAX_MEM = 2 * 1024 **3 # 2GB
 WALL_TIMEOUT = 5 # 5 seconds
 CPU_TIMEOUT = 6 # 6 seconds
 
