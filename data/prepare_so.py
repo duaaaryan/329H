@@ -52,8 +52,8 @@ def prepare_dataset():
     all_files = [f for f in all_files if "stackoverflow" in f.lower() and "of" in f] 
     print(len(all_files))   # should be 336
 
-    train_ds = load_dataset(repo, data_files=all_files[0:12], split="train", token=os.getenv("HF_ACCESS_TOKEN")).shuffle(seed=42)
-    test_ds = load_dataset(repo, data_files=all_files[12:16], split="train", token=os.getenv("HF_ACCESS_TOKEN")).shuffle(seed=42)
+    train_ds = load_dataset(repo, data_files=all_files[0:100], split="train", token=os.getenv("HF_ACCESS_TOKEN")).shuffle(seed=42)
+    test_ds = load_dataset(repo, data_files=all_files[100:130], split="train", token=os.getenv("HF_ACCESS_TOKEN")).shuffle(seed=42)
 
     # print(dataset[0].keys())
     # dict_keys(['qid', 'question', 'answers', 'date', 'metadata'])
