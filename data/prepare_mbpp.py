@@ -5,25 +5,27 @@ import dotenv
 
 dotenv.load_dotenv()
 
+COLS = ["task_id", "text", "test_list", "test_setup_code"]
+
 def prepare_dataset():
-    dataset = load_dataset("claudios/google-research-datasets__mbpp", 'full', token=os.getenv("HF_ACCESS_TOKEN"))
+    dataset = load_dataset("google-research-datasets/mbpp", "full")
 
-    train_ds = dataset["train"].select_columns(["task_id", "text", "test_list", "test_setup_code"])
-    test_ds = dataset["test"].select_columns(["task_id", "text", "test_list", "test_setup_code"])
-    val_ds = dataset["validation"].select_columns(["task_id", "text", "test_list", "test_setup_code"])
-    prompt_ds = dataset["prompt"].select_columns(["task_id", "text", "test_list", "test_setup_code"])
-    sandbox_ds = dataset["train"].select_columns(["task_id", "code", "test_list", "test_setup_code"])
-    # print(train_ds[0], sandbox_ds[0])
+    train_ds = dataset["train"].sort("task_id")
+    val_ds = dataset["validation"].sort("task_id")
+    test_ds = dataset["test"].sort("task_id")
 
-    return train_ds, test_ds, val_ds, prompt_ds, sandbox_ds
+    return train_ds, val_ds, test_ds
 
-def save_jsons(train_ds, test_ds, val_ds, prompt_ds, sandbox_ds):
-    cat_train = concatenate_datasets([train_ds, val_ds])
-    cat_train = cat_train.map(lambda x: {"text": x["text"] + " Your code needs to pass the following test: " + x["test_list"][0]})
-    json.dumps(cat_train.to_json("datasets/mbpp_train.jsonl")) # 464 tasks
-    json.dumps(test_ds.to_json("datasets/mbpp_test.jsonl")) # 500 tasks
-    json.dumps(sandbox_ds.to_json("datasets/mbpp_sandbox.jsonl")) # 464 tasks
+def save_jsons(train_ds, val_ds, test_ds):
+    os.makedirs("datasets", exist_ok=True)
+
+    train_ds.select_columns(COLS).to_json("datasets/mbpp_train.jsonl")
+    val_ds.select_columns(COLS).to_json("datasets/mbpp_val.jsonl")
+    test_ds.select_columns(COLS).to_json("datasets/mbpp_test.jsonl")
+
+    sandbox_ds = concatenate_datasets([train_ds, val_ds, test_ds]).select_columns(COLS + ["code"])
+    sandbox_ds.to_json("datasets/mbpp_sandbox.jsonl")
 
 if __name__ == "__main__":
-    train_ds, test_ds, val_ds, prompt_ds, sandbox_ds = prepare_dataset()
-    save_jsons(train_ds, test_ds, val_ds, prompt_ds, sandbox_ds)
+    train_ds, val_ds, test_ds = prepare_dataset()
+    save_jsons(train_ds, val_ds, test_ds)

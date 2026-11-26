@@ -1,5 +1,5 @@
 import pytest
-from environment.extract import extract_code, python_score, is_valid_python
+from environment.extract import extract_code, python_score, is_valid_python, strip_tests
 import json
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ def test_sandbox():
         test_data = [json.loads(line) for line in f]
     batches = [test_data[i:i+56] for i in range(0, len(test_data), 56)]
     for batch in batches:
-        batch_items = [(item["task_id"], item["code"], item["test_setup_code"], item["test_list"]) for item in batch]
+        batch_items = [(item["task_id"], strip_tests(item["code"]), item["test_setup_code"], item["test_list"]) for item in batch]
         results = sandbox.run_batch(batch_items)
         for task_id, result in results.items():
             if result == "pass":

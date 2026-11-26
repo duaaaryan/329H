@@ -48,13 +48,6 @@ def python_score(text):
     return sum(bool(p.search(text)) for p in PY_RE)
 
 
-def is_valid_python(code):
-    try:
-        parsed = ast.parse(code)
-        return True
-    except SyntaxError as e:
-        print(f"Syntax error: {e}")
-        return False
 
 def strip_tests(answer):
     # Remove assert statements:
@@ -81,5 +74,5 @@ def format_answer(answer):
     stripped_answer = "".join(empty_code_xmls_removed.replace("<pre><code>", "```python\n").replace("</code></pre>", "\n```").replace("<code>", "```").replace("</code>", "```").replace("<pre>", "").replace("</pre>", ""))
     return stripped_answer
 
-if __name__ == "__main__":
-    print(format_answer(html_text))
+# if __name__ == "__main__":
+#     print(format_answer(html_text))
