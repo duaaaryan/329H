@@ -36,14 +36,15 @@ def make_pairs(ds):
 
         # Only keep if both have atleast 2 python keywords (minimum req.)
         if python_score(parsed_best_answer) >= 2 and python_score(parsed_worst_answer) >= 2:
-            valid_data[qid] = (format_answer(best_answer["text"]), format_answer(worst_answer["text"]), best_answer["pm_score"], worst_answer["pm_score"])
+            # The question is cleaned the same way as the answers, so the reward model sees one format
+            valid_data[qid] = (format_answer(row["question"]), format_answer(best_answer["text"]), format_answer(worst_answer["text"]), best_answer["pm_score"], worst_answer["pm_score"])
 
     return list(valid_data.items())
 
 def write_pairs(pairs, path):
     with open(path, "w") as f:
-        for qid, (best, worst, reward_w, reward_l) in pairs:
-            f.write(json.dumps({"qid": qid, "best": best, "worst": worst, "reward_w": reward_w, "reward_l": reward_l}) + "\n")
+        for qid, (question, best, worst, reward_w, reward_l) in pairs:
+            f.write(json.dumps({"qid": qid, "question": question, "best": best, "worst": worst, "reward_w": reward_w, "reward_l": reward_l}) + "\n")
 
 # Have to make a pairwise dataset using best and worst answers for each question
 def prepare_dataset():

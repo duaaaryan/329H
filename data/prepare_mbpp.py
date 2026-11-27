@@ -11,6 +11,7 @@ def prepare_dataset():
     dataset = load_dataset("google-research-datasets/mbpp", "full")
 
     train_ds = dataset["train"].sort("task_id")
+    print(len(train_ds))
     val_ds = dataset["validation"].sort("task_id")
     test_ds = dataset["test"].sort("task_id")
 
@@ -19,9 +20,9 @@ def prepare_dataset():
 def save_jsons(train_ds, val_ds, test_ds):
     os.makedirs("datasets", exist_ok=True)
 
-    train_ds.select_columns(COLS).to_json("datasets/mbpp_train.jsonl")
-    val_ds.select_columns(COLS).to_json("datasets/mbpp_val.jsonl")
-    test_ds.select_columns(COLS).to_json("datasets/mbpp_test.jsonl")
+    train_ds.select_columns(COLS).to_json("datasets/mbpp/mbpp_train.jsonl")
+    val_ds.select_columns(COLS).to_json("datasets/mbpp/mbpp_val.jsonl")
+    test_ds.select_columns(COLS).to_json("datasets/mbpp/mbpp_test.jsonl")
 
     sandbox_ds = concatenate_datasets([train_ds, val_ds, test_ds]).select_columns(COLS + ["code"])
     sandbox_ds.to_json("datasets/mbpp_sandbox.jsonl")

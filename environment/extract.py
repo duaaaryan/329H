@@ -74,5 +74,12 @@ def format_answer(answer):
     stripped_answer = "".join(empty_code_xmls_removed.replace("<pre><code>", "```python\n").replace("</code></pre>", "\n```").replace("<code>", "```").replace("</code>", "```").replace("<pre>", "").replace("</pre>", ""))
     return stripped_answer
 
+# The reward model always reads a question and an answer in this one layout: when it is trained on Stack Overflow
+# pairs and when it scores a student's reply to an MBPP prompt.
+RM_TEMPLATE = "Question: {question}\n\nAnswer: {answer}"
+
+def format_rm_input(question, answer):
+    return RM_TEMPLATE.format(question=question.strip(), answer=answer.strip())
+
 # if __name__ == "__main__":
 #     print(format_answer(html_text))
