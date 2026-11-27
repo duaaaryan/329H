@@ -1,8 +1,11 @@
+import torch.utils.data.dataloader
+from typing import Any
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader
-from transformers import AutoTokenizer, AutoModelForCausalLM
+import torch.nn.functional as F
+from transformers import AutoTokenizer, AutoModelForSequenceClassification, AutoConfig
 from peft import LoraConfig, get_peft_model
 import tqdm
 from pathlib import Path
@@ -18,31 +21,51 @@ MAX_TOKENS = 512
 TRAIN_PATH = Path("/Users/duaaaryan07/Downloads/329H/datasets/stackoverflow/train.jsonl")
 assert TRAIN_PATH.exists()
 
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+device = torch.device("cuda" if torch.cuda.is_available() else "mps")
+
+def make_lora_model(model):
+    # Check names of modules first
+    # print(set(n for n, p in model.named_modules()))
+
+    config = LoraConfig(
+        r=LORA_RANK,
+        lora_alpha=16,
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+        lora_dropout=0.1,
+        bias="none",
+        task_type="SEQ_CLS",
+    )
+
+    model = get_peft_model(model, config)
+
+    return model
 
 
 class Reward_Model(nn.Module):
     def __init__(self):
         super().__init__()
-        self.model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, token=os.getenv("HF_ACCESS_TOKEN")).to(device)
+        config = AutoConfig.from_pretrained(MODEL_ID)
+        config.num_labels = 1
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, token=os.getenv("HF_ACCESS_TOKEN"))
-        hidden_size = self.model.config.hidden_size
-        self.reward_head = nn.Linear(hidden_size, 1, dtype=torch.bfloat16, device=device)
-        nn.init.kaiming_normal_(self.reward_head.weight, a=0, mode="fan_in", nonlinearity="relu")
 
-        # Now must remove the lm_head
-        # print(self.base_model.lm_head)
-        self.model.lm_head = self.reward_head
+        config.pad_token_id = self.tokenizer.pad_token_id
+        if hasattr(config, "text_config"):
+            config.text_config.num_labels = 1
+            config.text_config.pad_token_id = self.tokenizer.pad_token_id
 
-    def forward(self, X):
-        X = X.to(device)
-        logits = self.model(X)
-        return logits
+        self.model = make_lora_model(AutoModelForSequenceClassification.from_pretrained(MODEL_ID, config=config, dtype=torch.bfloat16).to(device))
+
+
+
+    def forward(self, input_ids, attention_mask):
+        # Have to return the last token's reward
+        # last real token needs to be used
+        logits = self.model(input_ids=input_ids, attention_mask=attention_mask).logits
+        return logits.squeeze(-1)
     
     def _tokenizer(self):
         return self.tokenizer
 
-model = Reward_Model().to(device)
 
 class RewardDataset(Dataset):
     def __init__(self, data, tokenizer):
@@ -54,68 +77,61 @@ class RewardDataset(Dataset):
 
     def collate_fn(self, batch):
         # Tokenizes and pads the best and worst answers for a batch
-        print(batch[0])
 
         # Tokenization:
-        assert self.tokenizer.pad_token is not None
-        assert self.tokenizer.pad_token != self.tokenizer.eos_token
+        assert self.tokenizer.pad_token_id is not None
+        assert self.tokenizer.pad_token_id != self.tokenizer.eos_token_id
         best_ids = [item["best"] for item in batch]
         worst_ids = [item["worst"] for item in batch]
-        winners = self.tokenizer(best_ids, padding=True, truncation=True, return_tensors="pt").to(device)
-        losers = self.tokenizer(worst_ids, padding=True, truncation=True, return_tensors="pt").to(device)
-        print("shape:", winners["input_ids"].shape)
-        
-        # assert winners_attn_mask.sum(1) - 1 == 0
-        # assert len(winners_ids) == len(losers_ids)
+        winners = self.tokenizer(best_ids, padding=True, truncation=True, max_length=MAX_TOKENS, return_tensors="pt").to(device)
+        losers = self.tokenizer(worst_ids, padding=True, truncation=True, max_length=MAX_TOKENS, return_tensors="pt").to(device)
 
 
-    
+        return {"winner_input_ids": winners["input_ids"], "winner_attention_mask": winners["attention_mask"], "loser_input_ids": losers["input_ids"], "loser_attention_mask": losers["attention_mask"]}
+
+
     def __getitem__(self, idx):
         return self.data[idx]
-
-
 
 
 def load_train_data():
     with open(TRAIN_PATH, 'r', encoding="utf-8") as f:
         data = [json.loads(line) for line in f]
-    print("dataset size:", len(data))
     return RewardDataset(data, model._tokenizer())
 
 def loss_fn(r_w, r_l):
-    return torch.log(1+torch.exp(-(r_w - r_l)))
+    return F.softplus(-(r_w - r_l)).mean()
 
 
-def make_fused_model(model):
-    # Check names of modules first
-    # print(set(n for n, p in model.named_modules()))
-
-    config = LoraConfig(
-        r=16,
-        lora_alpha=16,
-        target_modules=["q_proj", "k_proj", "v_proj", "up_proj"],
-        lora_dropout=0.1,
-        bias="none",
-    )
-
-    model = get_peft_model(model, config)
-
-def train(model, tokenizer, dataset):
+def train(model, train_dataloader):
     torch.manual_seed(42)
     model.train()
-    optim = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    optim = torch.optim.AdamW(model.parameters(), lr=1e-4)
+    lr_scheduler = torch.optim.lr_scheduler.StepLR(optim, step_size=1, gamma=0.9)
+    for batch in tqdm.tqdm(train_dataloader, desc="Training"):
+        winner_ids = batch["winner_input_ids"]
+        loser_ids = batch["loser_input_ids"]
+        winner_attn_mask = batch["winner_attention_mask"]
+        loser_attn_mask = batch["loser_attention_mask"]
+        r_w, r_l = model(winner_ids, winner_attn_mask), model(loser_ids, loser_attn_mask) # These give the last token's reward using last-token pooling
+        loss = loss_fn(r_w, r_l)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
 
-    # We will use last-token pooling instead of mean-pooling - also easier for longer contexts:
-    # for batch in tqdm.tqdm(dataset, desc="Training"):
-    # TODO make training script    
+        optim.step()
+        lr_scheduler.step()
+        optim.zero_grad()
 
-
-    
-    return
+        print(f"Loss: {loss.item()}")
+    # save optim state along with model
+    torch.save({
+        "model": model.state_dict(),
+        "optim": optim.state_dict(),
+        "lr_scheduler": lr_scheduler.state_dict()
+    }, "reward_model_state.pth")
 
 if __name__ == "__main__":
+    model = Reward_Model().to(device)
     training_data = load_train_data()
-    reward_dataloader = DataLoader(training_data, batch_size=64, shuffle=True, collate_fn=training_data.collate_fn)
-    print(next(iter(reward_dataloader)))
-
-    # reward_model = Reward_Model().to(device)
+    train_dataloader: torch.utils.data.dataloader.DataLoader[Any] = DataLoader(training_data, batch_size=4, shuffle=True, collate_fn=training_data.collate_fn)
+    train(model, train_dataloader)
