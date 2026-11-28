@@ -145,7 +145,7 @@ def pairwise_accuracy(model, dataloader):
         loss_sum += F.softplus(-(r_w - r_l)).sum().item()
     model.train()
 
-    return correct / total, loss_sum / total
+    return correct/total, loss_sum/total
 
 
 def trainable_state(model):
@@ -167,6 +167,7 @@ def train(model, train_dataloader, val_dataloader):
     lr_scheduler = torch.optim.lr_scheduler.LambdaLR(
         optim, lambda step: (step + 1) / warmup if step < warmup
         else 0.5 * (1 + math.cos(math.pi * (step - warmup) / max(1, total_steps - warmup))))
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     best_acc = 0.0
@@ -199,6 +200,7 @@ def train(model, train_dataloader, val_dataloader):
                 "model_id": MODEL_ID,
                 "lora_rank": LORA_RANK,
             }, OUT_DIR / "reward_model_state.pth")
+            
     print(best_acc)
 
 
