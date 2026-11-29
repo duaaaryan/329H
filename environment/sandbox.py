@@ -4,10 +4,11 @@ import tempfile
 import sys
 import resource
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
 MAX_MEM = 2 * 1024 **3 # 2GB
 WALL_TIMEOUT = 5 # 5 seconds
 CPU_TIMEOUT = 6 # 6 seconds
-
+SANDBOX_WORKERS = 12
 
 def _set_limits(max_mem_bytes, max_cpu_sec):
     if(sys.platform != "darwin"):
@@ -19,8 +20,11 @@ def run_one(item):
     # First make temp folder to run this subprocess:
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_file = os.path.join(temp_dir, "setup.py")
+        # asserts one per line, or they don't actually run
+        if not isinstance(tests, str):
+            tests = "\n".join(tests)
         with open(temp_file, "w") as f:
-            f.write(f"{setup}\n{code}\n{tests}")
+            f.write(f"{setup}\n{code}\n{tests}\n")
             
         try:
             result = subprocess.run([sys.executable, "-I", temp_file],
@@ -60,6 +64,16 @@ def run_batch(batch):
             results[item[0]] = result
 
     return results
+
+def run_tests(code, setup, tests):
+    # run code + setup + asserts. "pass" means they all held
+    result = run_one((None, code, setup, tests))
+    return result == "pass", result
+
+def run_many(codes, setups, tests):
+    # each call is already its own process, so threads are enough
+    with ThreadPoolExecutor(max_workers=SANDBOX_WORKERS) as pool:
+        return list(pool.map(run_tests, codes, setups, tests))
 
 # if __name__ == "__main__":
 #     # Have to use triple quotes to avoid indent issues.

@@ -21,7 +21,7 @@ from environment.extract import format_rm_input
 
 dotenv.load_dotenv()
 
-MODEL_ID = "Qwen/Qwen3.5-2B"
+MODEL_ID = os.getenv("STUDENT_MODEL_ID", "Qwen/Qwen3.5-2B")   # on the cluster: a local copy
 LORA_RANK = 16
 MAX_QUESTION_TOKENS = 256   
 MAX_ANSWER_TOKENS = 512
@@ -92,6 +92,7 @@ def rm_texts(tokenizer, questions, answers):
     def cut(text, limit):
         ids = tokenizer(text, add_special_tokens=False)["input_ids"]
         return text if len(ids) <= limit else tokenizer.decode(ids[:limit])
+
     return [format_rm_input(cut(q, MAX_QUESTION_TOKENS), cut(a, MAX_ANSWER_TOKENS)) for q, a in zip(questions, answers)]
 
 
@@ -204,8 +205,6 @@ def train(model, train_dataloader, val_dataloader):
     print(best_acc)
 
 
-
-
 if __name__ == "__main__":
     torch.manual_seed(42)
     model = Reward_Model().to(device)
@@ -213,5 +212,5 @@ if __name__ == "__main__":
     train_dataloader: torch.utils.data.dataloader.DataLoader[Any] = DataLoader(training_data, batch_size=BATCH_SIZE, shuffle=True, collate_fn=training_data.collate_fn)
 
     val_data = load_data(VAL_PATH, model)
-    val_dataloader = DataLoader(val_data, batch_size=BATCH_SIZE * 2, shuffle=False, collate_fn=val_data.collate_fn)
+    val_dataloader: torch.utils.data.dataloader.DataLoader[Any] = DataLoader(val_data, batch_size=BATCH_SIZE * 2, shuffle=False, collate_fn=val_data.collate_fn)
     train(model, train_dataloader, val_dataloader)

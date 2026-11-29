@@ -1,17 +1,6 @@
 import re   
 import ast
 import html
-html_text = """
-<p>Consider an operation which has to display the count as soon as the count gets incremented. ie., as soon as 
-<strong>CounterThread</strong> increments the value <strong>DisplayThread</strong> needs to display the recently updated value.
-</p>\n\n<pre><code>int i = 0 ;\n</code></pre>\n\n<p>Output  </p>\n\n
-<pre><code>CounterThread -&gt; i = 1  \nDisplayThread -&gt; i = 1  \nCounterThread -&gt; i = 2  \nCounterThread -&gt; i = 3  \nCounterThread -&gt; i = 4  \nDisplayThread -&gt; i = 4\n</code>
-</pre>\n\n<p>Here 
-<strong>CounterThread</strong> gets the lock frequently and updates the value before <strong>DisplayThread</strong> displays it. Here exists a Race condition. Race Condition can be solved by using Synchronzation.
-<code></code>
-</p>\n
-"""
-
 
 PY_STRONG = [
     r"\bpython[23]?\b", 
@@ -81,5 +70,20 @@ RM_TEMPLATE = "Question: {question}\n\nAnswer: {answer}"
 def format_rm_input(question, answer):
     return RM_TEMPLATE.format(question=question.strip(), answer=answer.strip())
 
-# if __name__ == "__main__":
-#     print(format_answer(html_text))
+
+# code is in ``` fences. an unclosed one still counts, the reply got cut off
+FENCE_RE = re.compile(r"```[ \t]*([\w+#.-]*)[^\n]*\n(.*?)(?:```|\Z)", re.DOTALL)
+
+def extract_student_code(reply):
+    blocks = FENCE_RE.findall(reply)
+    # No fence at all -> the whole reply "should" be thecode
+    if not blocks:
+        return reply.strip()
+    # want the python block that has a def. else any python block, else one with no language
+    python_blocks = [body for lang, body in blocks if lang.lower() in ("python", "py", "python3")]
+    plain_blocks = [body for lang, body in blocks if lang == ""]
+    with_def = [body for body in python_blocks if re.search(r"^\s*def \w+\s*\(", body, re.MULTILINE)]
+    for found in (with_def, python_blocks, plain_blocks):
+        if found:
+            return found[0].strip()
+    return ""
