@@ -64,7 +64,17 @@ SKIP_NAMES = set(dir(builtins))
 
 def target_name(task):
     # name the asserts actually call. skip builtins, so set(...) / math.isclose(...) don't win
-    pass
+    for test in task["test_list"]:
+        try:
+            tree = ast.parse(test)
+
+        except SyntaxError:
+            continue
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id not in SKIP_NAMES:
+                return node.func.id
+    return None
 
 
 def parse_prefix(code):
@@ -149,7 +159,7 @@ def text_after_function(reply, task):
     _, span = function_only(code, target_name(task))
     at = reply.find(code)
 
-    if span is None or at > 0:
+    if span is None or at < 0:
         return None
     code_lines = code.splitlines()
     end = at + len("\n".join(code_lines[: span[1]]))
@@ -158,5 +168,6 @@ def text_after_function(reply, task):
 
 
 def load_student_tokenizer():
-    # TODO: finish rest
-    pass
+    import os
+    from transformers import AutoTokenizer
+    return AutoTokenizer.from_pretrained(os.getenv("STUDENT_MODEL_ID", "Qwen/Qwen3.5-2B"))
