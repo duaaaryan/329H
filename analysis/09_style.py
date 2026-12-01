@@ -19,7 +19,14 @@ for name in ["base"] + run_names():
 
 
 def stats(group):
-    pass
+    out = {f: float(np.mean([r[f] for r in group])) for f in FEATURES + ["rm_score"]}
+    for f in FEATURES:
+        rho, p = spearmanr([r[f] for r in group], [r["rm_score"] for r in group])
+        out[f"spearman_rm_{f}"] = {"rho": float(rho), "p": float(p)}
+
+    out["replies"] = len(group)
+
+    return out
 
 
 out = {arm: stats([r for r in rows if r["arm"] == arm]) for arm in ["base"] + ARMS}
