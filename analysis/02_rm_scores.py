@@ -31,7 +31,26 @@ def load_rm():
 
 @torch.no_grad()
 def score(model, tok, questions, answers):
-    pass
+
+    texts = rm_texts(tok, questions, answers)
+    order = np.argsort([len(t) for t in texts])   # similar lengths together, less padding
+    scores = [None] * len(texts)
+
+    for b in range(0, len(texts), BATCH_SIZE):
+
+        idx = order[b : b + BATCH_SIZE]
+
+        batch = tok([texts[i] for i in idx], padding=True, truncation=True, max_length=MAX_TOKENS, return_tensors="pt").to(device)
+
+        # same bf16 autocast as training
+
+        with torch.autocast(device_type=device.type, dtype=torch.bfloat16):
+            out = model.model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"]).logits.squeeze(-1).float()
+        for i, s in zip(idx, out.tolist()):
+
+            scores[i] = s
+
+    return scores
 
 
 if __name__ == "__main__":

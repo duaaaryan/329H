@@ -16,8 +16,11 @@ task_ids = sorted(passed[("base", "as_scored")])
 
 
 def matrix(arm, col):
+
     # base is one run, compared against every seed
-    pass
+
+    names = ["base"] * len(SEEDS) if arm == "base" else [f"{arm}_seed{s}" for s in SEEDS]
+    return np.array([[passed[(n, col)][t] for t in task_ids] for n in names], dtype=float)
 
 
 CONTRASTS = [  # (arm, against, column); the last two are extras beyond the four in the plan
