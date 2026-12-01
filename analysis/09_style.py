@@ -1,0 +1,28 @@
+
+import json
+import numpy as np
+from scipy.stats import spearmanr
+from common import ARMS, OUT_DIR, comment_lines, extract_student_code, load_eval, load_jsonl, run_names
+
+rm = {(r["name"], r["task_id"]): r["rm_score"] for r in load_jsonl(OUT_DIR / "rm_scores_eval.jsonl")}
+FEATURES = ["explanation_words", "comment_lines", "code_lines"]
+
+rows = []
+for name in ["base"] + run_names():
+
+    for r in load_eval(name):
+        rows.append({"arm": name.rsplit("_seed", 1)[0], "explanation_words": r["explanation_words"],
+
+                     "comment_lines": comment_lines(extract_student_code(r["reply"])), "code_lines": r["code_lines"],
+
+                     "rm_score": rm[(name, r["task_id"])]})
+
+
+def stats(group):
+    pass
+
+
+out = {arm: stats([r for r in rows if r["arm"] == arm]) for arm in ["base"] + ARMS}
+out["all"] = stats(rows)
+with open(OUT_DIR / "style.json", "w", encoding="utf-8") as f:
+    json.dump(out, f, indent=2)
