@@ -107,7 +107,10 @@ def legend(fig, lines=True, compact=False):
 
 def value(ax, x, y, text, color=ACCENT, dy=8, dx=0, halo=False):
     # number next to the point
-    pass
+    ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", ha="center",
+
+                va="bottom" if dy >= 0 else "top", color=color, fontsize=7.5,
+                path_effects=HALO if halo else None, zorder=9)
 
 
 def base_line(ax, base, x, ha="right"):
