@@ -10,7 +10,7 @@ tasks = load_tasks()
 
 def n_tokens(texts):
     # retokenizing can be a token or two short, allow 2
-    pass
+    return [len(ids) for ids in tok(texts, add_special_tokens=False)["input_ids"]]
 
 
 def measure(replies, task_list):
