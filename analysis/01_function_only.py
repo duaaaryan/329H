@@ -1,3 +1,4 @@
+"""Rescore saved replies using only the target function. python analysis/01_function_only.py"""
 import json
 from collections import Counter
 from common import EVAL_DIR, OUT_DIR, ROOT, extract_student_code, function_only, load_eval, load_tasks, run_names, target_name

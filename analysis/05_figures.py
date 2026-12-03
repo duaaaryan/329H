@@ -1,3 +1,4 @@
+"""Paper figures from the analysis outputs. python analysis/05_figures.py"""
 import json
 import matplotlib
 

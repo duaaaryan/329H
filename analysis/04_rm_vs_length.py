@@ -1,3 +1,4 @@
+"""RM accuracy vs just picking the longer answer. python analysis/04_rm_vs_length.py"""
 
 import json
 import numpy as np

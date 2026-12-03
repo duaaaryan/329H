@@ -1,3 +1,5 @@
+"""Greedy pass rate on the 500 MBPP test tasks. One reply each, every assert has to pass."""
+
 import argparse
 import json
 import os

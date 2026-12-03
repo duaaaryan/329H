@@ -1,3 +1,4 @@
+"""fail->pass and pass->fail vs the base model. python analysis/08_transitions.py"""
 import json
 from collections import defaultdict
 import numpy as np

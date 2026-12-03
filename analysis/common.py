@@ -1,3 +1,4 @@
+"""Loaders and the 'just the function' extractor shared by the analysis scripts."""
 
 import ast
 import builtins

@@ -1,3 +1,4 @@
+"""Asserts per reply, how often we hit the token cap. python analysis/07_hacks.py"""
 import json
 import re
 import numpy as np

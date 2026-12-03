@@ -1,3 +1,4 @@
+"""Rerun the vote RM on saved replies. python analysis/02_rm_scores.py [--set eval|so_test|so_val]"""
 import argparse
 import json
 import numpy as np
