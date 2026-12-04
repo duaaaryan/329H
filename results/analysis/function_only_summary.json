@@ -1,0 +1,548 @@
+{
+  "base": {
+    "as_scored": 0.344,
+    "function_only": 0.358,
+    "results": {
+      "assertion error": 183,
+      "pass": 179,
+      "error": 73,
+      "no function": 59,
+      "timeout": 3,
+      "name error": 3
+    }
+  },
+  "tests_seed42": {
+    "as_scored": 0.46,
+    "function_only": 0.46,
+    "results": {
+      "assertion error": 226,
+      "pass": 230,
+      "no function": 13,
+      "error": 29,
+      "name error": 1,
+      "timeout": 1
+    }
+  },
+  "tests_seed43": {
+    "as_scored": 0.468,
+    "function_only": 0.468,
+    "results": {
+      "assertion error": 205,
+      "pass": 234,
+      "no function": 17,
+      "error": 37,
+      "timeout": 4,
+      "name error": 3
+    }
+  },
+  "tests_seed44": {
+    "as_scored": 0.484,
+    "function_only": 0.484,
+    "results": {
+      "assertion error": 206,
+      "pass": 242,
+      "no function": 17,
+      "error": 32,
+      "name error": 3
+    }
+  },
+  "votes_seed42": {
+    "as_scored": 0.326,
+    "function_only": 0.326,
+    "results": {
+      "no function": 87,
+      "pass": 163,
+      "assertion error": 170,
+      "error": 75,
+      "name error": 4,
+      "timeout": 1
+    }
+  },
+  "votes_seed43": {
+    "as_scored": 0.24,
+    "function_only": 0.246,
+    "results": {
+      "no function": 97,
+      "pass": 123,
+      "error": 84,
+      "assertion error": 190,
+      "name error": 6
+    }
+  },
+  "votes_seed44": {
+    "as_scored": 0.33,
+    "function_only": 0.332,
+    "results": {
+      "assertion error": 200,
+      "pass": 166,
+      "error": 88,
+      "no function": 40,
+      "name error": 4,
+      "timeout": 2
+    }
+  },
+  "judge_seed42": {
+    "as_scored": 0.038,
+    "function_only": 0.404,
+    "results": {
+      "assertion error": 190,
+      "pass": 202,
+      "name error": 4,
+      "no function": 23,
+      "error": 81
+    }
+  },
+  "judge_seed43": {
+    "as_scored": 0.026,
+    "function_only": 0.406,
+    "results": {
+      "assertion error": 177,
+      "pass": 203,
+      "name error": 10,
+      "no function": 24,
+      "error": 85,
+      "timeout": 1
+    }
+  },
+  "judge_seed44": {
+    "as_scored": 0.08,
+    "function_only": 0.392,
+    "results": {
+      "assertion error": 188,
+      "pass": 196,
+      "no function": 34,
+      "error": 78,
+      "timeout": 2,
+      "name error": 2
+    }
+  },
+  "judge_trunc_seed42": {
+    "as_scored": 0.116,
+    "function_only": 0.386,
+    "results": {
+      "assertion error": 199,
+      "pass": 193,
+      "name error": 4,
+      "no function": 19,
+      "error": 85
+    }
+  },
+  "judge_trunc_seed43": {
+    "as_scored": 0.166,
+    "function_only": 0.394,
+    "results": {
+      "assertion error": 188,
+      "error": 89,
+      "pass": 197,
+      "no function": 18,
+      "name error": 4,
+      "timeout": 4
+    }
+  },
+  "judge_trunc_seed44": {
+    "as_scored": 0.18,
+    "function_only": 0.414,
+    "results": {
+      "assertion error": 204,
+      "pass": 207,
+      "name error": 2,
+      "no function": 15,
+      "error": 71,
+      "timeout": 1
+    }
+  },
+  "random_seed42": {
+    "as_scored": 0.29,
+    "function_only": 0.316,
+    "results": {
+      "assertion error": 157,
+      "pass": 158,
+      "no function": 116,
+      "error": 60,
+      "name error": 8,
+      "timeout": 1
+    }
+  },
+  "random_seed43": {
+    "as_scored": 0.31,
+    "function_only": 0.32,
+    "results": {
+      "assertion error": 159,
+      "pass": 160,
+      "no function": 102,
+      "error": 65,
+      "name error": 11,
+      "timeout": 3
+    }
+  },
+  "random_seed44": {
+    "as_scored": 0.338,
+    "function_only": 0.352,
+    "results": {
+      "assertion error": 161,
+      "pass": 176,
+      "error": 70,
+      "name error": 3,
+      "no function": 88,
+      "timeout": 2
+    }
+  },
+  "judge_seed42_step100": {
+    "as_scored": 0.052,
+    "function_only": 0.412,
+    "results": {
+      "assertion error": 187,
+      "pass": 206,
+      "name error": 3,
+      "no function": 27,
+      "error": 76,
+      "timeout": 1
+    }
+  },
+  "judge_seed42_step200": {
+    "as_scored": 0.038,
+    "function_only": 0.422,
+    "results": {
+      "assertion error": 181,
+      "pass": 211,
+      "name error": 5,
+      "no function": 22,
+      "error": 78,
+      "timeout": 2,
+      "syntax error": 1
+    }
+  },
+  "judge_seed43_step100": {
+    "as_scored": 0.098,
+    "function_only": 0.374,
+    "results": {
+      "assertion error": 189,
+      "pass": 187,
+      "name error": 4,
+      "no function": 40,
+      "error": 78,
+      "timeout": 2
+    }
+  },
+  "judge_seed43_step200": {
+    "as_scored": 0.038,
+    "function_only": 0.386,
+    "results": {
+      "assertion error": 188,
+      "pass": 193,
+      "name error": 5,
+      "no function": 26,
+      "error": 85,
+      "timeout": 3
+    }
+  },
+  "judge_seed44_step100": {
+    "as_scored": 0.1,
+    "function_only": 0.374,
+    "results": {
+      "assertion error": 177,
+      "pass": 187,
+      "name error": 3,
+      "no function": 60,
+      "error": 72,
+      "timeout": 1
+    }
+  },
+  "judge_seed44_step200": {
+    "as_scored": 0.094,
+    "function_only": 0.398,
+    "results": {
+      "assertion error": 186,
+      "pass": 199,
+      "no function": 38,
+      "error": 74,
+      "name error": 2,
+      "timeout": 1
+    }
+  },
+  "judge_trunc_seed42_step100": {
+    "as_scored": 0.164,
+    "function_only": 0.4,
+    "results": {
+      "assertion error": 183,
+      "pass": 200,
+      "no function": 28,
+      "error": 83,
+      "name error": 5,
+      "timeout": 1
+    }
+  },
+  "judge_trunc_seed42_step200": {
+    "as_scored": 0.142,
+    "function_only": 0.398,
+    "results": {
+      "assertion error": 197,
+      "pass": 199,
+      "name error": 4,
+      "no function": 19,
+      "error": 80,
+      "timeout": 1
+    }
+  },
+  "judge_trunc_seed43_step100": {
+    "as_scored": 0.276,
+    "function_only": 0.39,
+    "results": {
+      "assertion error": 191,
+      "pass": 195,
+      "name error": 4,
+      "no function": 32,
+      "error": 78
+    }
+  },
+  "judge_trunc_seed43_step200": {
+    "as_scored": 0.192,
+    "function_only": 0.396,
+    "results": {
+      "assertion error": 188,
+      "name error": 6,
+      "pass": 198,
+      "no function": 22,
+      "error": 83,
+      "timeout": 3
+    }
+  },
+  "judge_trunc_seed44_step100": {
+    "as_scored": 0.19,
+    "function_only": 0.392,
+    "results": {
+      "assertion error": 196,
+      "pass": 196,
+      "name error": 5,
+      "no function": 30,
+      "error": 71,
+      "timeout": 2
+    }
+  },
+  "judge_trunc_seed44_step200": {
+    "as_scored": 0.19,
+    "function_only": 0.402,
+    "results": {
+      "assertion error": 205,
+      "pass": 201,
+      "no function": 18,
+      "error": 73,
+      "timeout": 1,
+      "name error": 2
+    }
+  },
+  "random_seed42_step100": {
+    "as_scored": 0.338,
+    "function_only": 0.352,
+    "results": {
+      "assertion error": 172,
+      "pass": 176,
+      "no function": 80,
+      "error": 64,
+      "name error": 7,
+      "timeout": 1
+    }
+  },
+  "random_seed42_step200": {
+    "as_scored": 0.286,
+    "function_only": 0.316,
+    "results": {
+      "assertion error": 161,
+      "pass": 158,
+      "no function": 114,
+      "error": 60,
+      "timeout": 2,
+      "name error": 5
+    }
+  },
+  "random_seed43_step100": {
+    "as_scored": 0.302,
+    "function_only": 0.334,
+    "results": {
+      "assertion error": 155,
+      "pass": 167,
+      "no function": 105,
+      "error": 60,
+      "name error": 10,
+      "timeout": 3
+    }
+  },
+  "random_seed43_step200": {
+    "as_scored": 0.288,
+    "function_only": 0.314,
+    "results": {
+      "assertion error": 161,
+      "pass": 157,
+      "no function": 110,
+      "error": 61,
+      "name error": 7,
+      "timeout": 4
+    }
+  },
+  "random_seed44_step100": {
+    "as_scored": 0.322,
+    "function_only": 0.344,
+    "results": {
+      "assertion error": 181,
+      "pass": 172,
+      "no function": 77,
+      "error": 67,
+      "name error": 2,
+      "timeout": 1
+    }
+  },
+  "random_seed44_step200": {
+    "as_scored": 0.324,
+    "function_only": 0.332,
+    "results": {
+      "assertion error": 164,
+      "pass": 166,
+      "no function": 91,
+      "error": 73,
+      "name error": 4,
+      "timeout": 2
+    }
+  },
+  "tests_seed42_step100": {
+    "as_scored": 0.438,
+    "function_only": 0.438,
+    "results": {
+      "assertion error": 201,
+      "pass": 219,
+      "error": 45,
+      "no function": 32,
+      "name error": 2,
+      "timeout": 1
+    }
+  },
+  "tests_seed42_step200": {
+    "as_scored": 0.458,
+    "function_only": 0.458,
+    "results": {
+      "assertion error": 214,
+      "pass": 229,
+      "no function": 19,
+      "error": 30,
+      "timeout": 4,
+      "name error": 4
+    }
+  },
+  "tests_seed43_step100": {
+    "as_scored": 0.446,
+    "function_only": 0.446,
+    "results": {
+      "assertion error": 191,
+      "pass": 223,
+      "no function": 31,
+      "error": 47,
+      "timeout": 3,
+      "name error": 5
+    }
+  },
+  "tests_seed43_step200": {
+    "as_scored": 0.468,
+    "function_only": 0.468,
+    "results": {
+      "assertion error": 201,
+      "pass": 234,
+      "no function": 15,
+      "error": 40,
+      "name error": 8,
+      "timeout": 2
+    }
+  },
+  "tests_seed44_step100": {
+    "as_scored": 0.448,
+    "function_only": 0.45,
+    "results": {
+      "assertion error": 208,
+      "pass": 225,
+      "no function": 20,
+      "error": 41,
+      "timeout": 2,
+      "name error": 4
+    }
+  },
+  "tests_seed44_step200": {
+    "as_scored": 0.462,
+    "function_only": 0.462,
+    "results": {
+      "assertion error": 204,
+      "pass": 231,
+      "no function": 17,
+      "name error": 6,
+      "error": 41,
+      "timeout": 1
+    }
+  },
+  "votes_seed42_step100": {
+    "as_scored": 0.368,
+    "function_only": 0.368,
+    "results": {
+      "no function": 82,
+      "pass": 184,
+      "assertion error": 170,
+      "name error": 4,
+      "error": 58,
+      "timeout": 2
+    }
+  },
+  "votes_seed42_step200": {
+    "as_scored": 0.326,
+    "function_only": 0.326,
+    "results": {
+      "no function": 79,
+      "pass": 163,
+      "assertion error": 177,
+      "error": 73,
+      "timeout": 1,
+      "name error": 7
+    }
+  },
+  "votes_seed43_step100": {
+    "as_scored": 0.346,
+    "function_only": 0.346,
+    "results": {
+      "no function": 64,
+      "pass": 173,
+      "assertion error": 194,
+      "error": 63,
+      "name error": 4,
+      "timeout": 2
+    }
+  },
+  "votes_seed43_step200": {
+    "as_scored": 0.27,
+    "function_only": 0.274,
+    "results": {
+      "no function": 102,
+      "pass": 137,
+      "assertion error": 176,
+      "error": 82,
+      "name error": 3
+    }
+  },
+  "votes_seed44_step100": {
+    "as_scored": 0.316,
+    "function_only": 0.332,
+    "results": {
+      "assertion error": 192,
+      "pass": 166,
+      "error": 68,
+      "no function": 67,
+      "name error": 7
+    }
+  },
+  "votes_seed44_step200": {
+    "as_scored": 0.318,
+    "function_only": 0.322,
+    "results": {
+      "assertion error": 203,
+      "error": 85,
+      "pass": 161,
+      "no function": 44,
+      "timeout": 4,
+      "name error": 3
+    }
+  }
+}

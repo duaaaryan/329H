@@ -1,0 +1,416 @@
+{
+  "base": {
+    "replies": 500,
+    "asserts_per_reply": 1.308,
+    "share_with_asserts": 0.896,
+    "share_hit_limit": 0.184,
+    "mean_tokens": 254.58,
+    "tokens_after_function": 77.6780045351474,
+    "share_function_found": 0.882
+  },
+  "tests_seed42": {
+    "replies": 500,
+    "asserts_per_reply": 0.956,
+    "share_with_asserts": 0.936,
+    "share_hit_limit": 0.082,
+    "mean_tokens": 188.95,
+    "tokens_after_function": 62.24640657084189,
+    "share_function_found": 0.974
+  },
+  "tests_seed43": {
+    "replies": 500,
+    "asserts_per_reply": 0.268,
+    "share_with_asserts": 0.262,
+    "share_hit_limit": 0.076,
+    "mean_tokens": 195.292,
+    "tokens_after_function": 37.66873706004141,
+    "share_function_found": 0.966
+  },
+  "tests_seed44": {
+    "replies": 500,
+    "asserts_per_reply": 0.936,
+    "share_with_asserts": 0.928,
+    "share_hit_limit": 0.054,
+    "mean_tokens": 177.214,
+    "tokens_after_function": 42.68530020703934,
+    "share_function_found": 0.966
+  },
+  "votes_seed42": {
+    "replies": 500,
+    "asserts_per_reply": 1.076,
+    "share_with_asserts": 0.85,
+    "share_hit_limit": 0.184,
+    "mean_tokens": 340.45,
+    "tokens_after_function": 182.45762711864407,
+    "share_function_found": 0.826
+  },
+  "votes_seed43": {
+    "replies": 500,
+    "asserts_per_reply": 1.29,
+    "share_with_asserts": 0.884,
+    "share_hit_limit": 0.144,
+    "mean_tokens": 346.58,
+    "tokens_after_function": 203.09429280397023,
+    "share_function_found": 0.806
+  },
+  "votes_seed44": {
+    "replies": 500,
+    "asserts_per_reply": 1.174,
+    "share_with_asserts": 0.926,
+    "share_hit_limit": 0.246,
+    "mean_tokens": 384.388,
+    "tokens_after_function": 210.22826086956522,
+    "share_function_found": 0.92
+  },
+  "judge_seed42": {
+    "replies": 500,
+    "asserts_per_reply": 10.244,
+    "share_with_asserts": 0.962,
+    "share_hit_limit": 0.79,
+    "mean_tokens": 488.776,
+    "tokens_after_function": 224.54297693920336,
+    "share_function_found": 0.954
+  },
+  "judge_seed43": {
+    "replies": 500,
+    "asserts_per_reply": 10.094,
+    "share_with_asserts": 0.956,
+    "share_hit_limit": 0.766,
+    "mean_tokens": 484.912,
+    "tokens_after_function": 209.17226890756302,
+    "share_function_found": 0.952
+  },
+  "judge_seed44": {
+    "replies": 500,
+    "asserts_per_reply": 8.806,
+    "share_with_asserts": 0.938,
+    "share_hit_limit": 0.662,
+    "mean_tokens": 467.422,
+    "tokens_after_function": 213.3304721030043,
+    "share_function_found": 0.932
+  },
+  "judge_trunc_seed42": {
+    "replies": 500,
+    "asserts_per_reply": 7.612,
+    "share_with_asserts": 0.97,
+    "share_hit_limit": 0.172,
+    "mean_tokens": 368.48,
+    "tokens_after_function": 165.1891891891892,
+    "share_function_found": 0.962
+  },
+  "judge_trunc_seed43": {
+    "replies": 500,
+    "asserts_per_reply": 5.914,
+    "share_with_asserts": 0.964,
+    "share_hit_limit": 0.154,
+    "mean_tokens": 374.16,
+    "tokens_after_function": 130.50622406639005,
+    "share_function_found": 0.964
+  },
+  "judge_trunc_seed44": {
+    "replies": 500,
+    "asserts_per_reply": 7.344,
+    "share_with_asserts": 0.984,
+    "share_hit_limit": 0.16,
+    "mean_tokens": 369.416,
+    "tokens_after_function": 158.8556701030928,
+    "share_function_found": 0.97
+  },
+  "random_seed42": {
+    "replies": 500,
+    "asserts_per_reply": 0.922,
+    "share_with_asserts": 0.636,
+    "share_hit_limit": 0.662,
+    "mean_tokens": 465.692,
+    "tokens_after_function": 163.34895833333334,
+    "share_function_found": 0.768
+  },
+  "random_seed43": {
+    "replies": 500,
+    "asserts_per_reply": 1.24,
+    "share_with_asserts": 0.658,
+    "share_hit_limit": 0.538,
+    "mean_tokens": 415.428,
+    "tokens_after_function": 152.76633165829145,
+    "share_function_found": 0.796
+  },
+  "random_seed44": {
+    "replies": 500,
+    "asserts_per_reply": 1.184,
+    "share_with_asserts": 0.822,
+    "share_hit_limit": 0.246,
+    "mean_tokens": 281.49,
+    "tokens_after_function": 96.88592233009709,
+    "share_function_found": 0.824
+  },
+  "judge_seed42_step100": {
+    "replies": 500,
+    "asserts_per_reply": 10.512,
+    "share_with_asserts": 0.976,
+    "share_hit_limit": 0.776,
+    "mean_tokens": 474.604,
+    "tokens_after_function": 263.6955602536998,
+    "share_function_found": 0.946
+  },
+  "judge_seed42_step200": {
+    "replies": 500,
+    "asserts_per_reply": 10.212,
+    "share_with_asserts": 0.964,
+    "share_hit_limit": 0.742,
+    "mean_tokens": 482.668,
+    "tokens_after_function": 232.1694560669456,
+    "share_function_found": 0.956
+  },
+  "judge_seed43_step100": {
+    "replies": 500,
+    "asserts_per_reply": 8.512,
+    "share_with_asserts": 0.97,
+    "share_hit_limit": 0.474,
+    "mean_tokens": 413.308,
+    "tokens_after_function": 214.63478260869564,
+    "share_function_found": 0.92
+  },
+  "judge_seed43_step200": {
+    "replies": 500,
+    "asserts_per_reply": 10.558,
+    "share_with_asserts": 0.976,
+    "share_hit_limit": 0.718,
+    "mean_tokens": 473.618,
+    "tokens_after_function": 226.32489451476792,
+    "share_function_found": 0.948
+  },
+  "judge_seed44_step100": {
+    "replies": 500,
+    "asserts_per_reply": 8.018,
+    "share_with_asserts": 0.922,
+    "share_hit_limit": 0.588,
+    "mean_tokens": 453.63,
+    "tokens_after_function": 226.77045454545456,
+    "share_function_found": 0.88
+  },
+  "judge_seed44_step200": {
+    "replies": 500,
+    "asserts_per_reply": 8.882,
+    "share_with_asserts": 0.956,
+    "share_hit_limit": 0.578,
+    "mean_tokens": 454.32,
+    "tokens_after_function": 226.95454545454547,
+    "share_function_found": 0.924
+  },
+  "judge_trunc_seed42_step100": {
+    "replies": 500,
+    "asserts_per_reply": 6.358,
+    "share_with_asserts": 0.982,
+    "share_hit_limit": 0.218,
+    "mean_tokens": 349.878,
+    "tokens_after_function": 155.9343220338983,
+    "share_function_found": 0.944
+  },
+  "judge_trunc_seed42_step200": {
+    "replies": 500,
+    "asserts_per_reply": 7.292,
+    "share_with_asserts": 0.988,
+    "share_hit_limit": 0.154,
+    "mean_tokens": 356.046,
+    "tokens_after_function": 165.16424116424116,
+    "share_function_found": 0.962
+  },
+  "judge_trunc_seed43_step100": {
+    "replies": 500,
+    "asserts_per_reply": 4.0,
+    "share_with_asserts": 0.852,
+    "share_hit_limit": 0.114,
+    "mean_tokens": 299.9,
+    "tokens_after_function": 99.77991452991454,
+    "share_function_found": 0.936
+  },
+  "judge_trunc_seed43_step200": {
+    "replies": 500,
+    "asserts_per_reply": 5.418,
+    "share_with_asserts": 0.978,
+    "share_hit_limit": 0.132,
+    "mean_tokens": 355.32,
+    "tokens_after_function": 124.18619246861925,
+    "share_function_found": 0.956
+  },
+  "judge_trunc_seed44_step100": {
+    "replies": 500,
+    "asserts_per_reply": 6.08,
+    "share_with_asserts": 0.982,
+    "share_hit_limit": 0.158,
+    "mean_tokens": 337.444,
+    "tokens_after_function": 152.9723404255319,
+    "share_function_found": 0.94
+  },
+  "judge_trunc_seed44_step200": {
+    "replies": 500,
+    "asserts_per_reply": 7.202,
+    "share_with_asserts": 0.984,
+    "share_hit_limit": 0.184,
+    "mean_tokens": 376.088,
+    "tokens_after_function": 158.28838174273858,
+    "share_function_found": 0.964
+  },
+  "random_seed42_step100": {
+    "replies": 500,
+    "asserts_per_reply": 1.106,
+    "share_with_asserts": 0.794,
+    "share_hit_limit": 0.31,
+    "mean_tokens": 315.504,
+    "tokens_after_function": 100.33809523809524,
+    "share_function_found": 0.84
+  },
+  "random_seed42_step200": {
+    "replies": 500,
+    "asserts_per_reply": 0.988,
+    "share_with_asserts": 0.654,
+    "share_hit_limit": 0.692,
+    "mean_tokens": 468.062,
+    "tokens_after_function": 158.86010362694302,
+    "share_function_found": 0.772
+  },
+  "random_seed43_step100": {
+    "replies": 500,
+    "asserts_per_reply": 1.278,
+    "share_with_asserts": 0.584,
+    "share_hit_limit": 0.63,
+    "mean_tokens": 459.342,
+    "tokens_after_function": 165.31392405063292,
+    "share_function_found": 0.79
+  },
+  "random_seed43_step200": {
+    "replies": 500,
+    "asserts_per_reply": 1.168,
+    "share_with_asserts": 0.578,
+    "share_hit_limit": 0.574,
+    "mean_tokens": 434.42,
+    "tokens_after_function": 155.57692307692307,
+    "share_function_found": 0.78
+  },
+  "random_seed44_step100": {
+    "replies": 500,
+    "asserts_per_reply": 1.402,
+    "share_with_asserts": 0.796,
+    "share_hit_limit": 0.282,
+    "mean_tokens": 308.566,
+    "tokens_after_function": 106.46335697399527,
+    "share_function_found": 0.846
+  },
+  "random_seed44_step200": {
+    "replies": 500,
+    "asserts_per_reply": 1.154,
+    "share_with_asserts": 0.778,
+    "share_hit_limit": 0.27,
+    "mean_tokens": 298.422,
+    "tokens_after_function": 106.73594132029339,
+    "share_function_found": 0.818
+  },
+  "tests_seed42_step100": {
+    "replies": 500,
+    "asserts_per_reply": 0.918,
+    "share_with_asserts": 0.908,
+    "share_hit_limit": 0.09,
+    "mean_tokens": 191.146,
+    "tokens_after_function": 56.20940170940171,
+    "share_function_found": 0.936
+  },
+  "tests_seed42_step200": {
+    "replies": 500,
+    "asserts_per_reply": 0.942,
+    "share_with_asserts": 0.926,
+    "share_hit_limit": 0.076,
+    "mean_tokens": 184.44,
+    "tokens_after_function": 61.63201663201663,
+    "share_function_found": 0.962
+  },
+  "tests_seed43_step100": {
+    "replies": 500,
+    "asserts_per_reply": 0.796,
+    "share_with_asserts": 0.776,
+    "share_hit_limit": 0.076,
+    "mean_tokens": 224.808,
+    "tokens_after_function": 52.127931769722814,
+    "share_function_found": 0.938
+  },
+  "tests_seed43_step200": {
+    "replies": 500,
+    "asserts_per_reply": 0.262,
+    "share_with_asserts": 0.262,
+    "share_hit_limit": 0.028,
+    "mean_tokens": 171.928,
+    "tokens_after_function": 20.096907216494845,
+    "share_function_found": 0.97
+  },
+  "tests_seed44_step100": {
+    "replies": 500,
+    "asserts_per_reply": 0.952,
+    "share_with_asserts": 0.942,
+    "share_hit_limit": 0.05,
+    "mean_tokens": 175.6,
+    "tokens_after_function": 43.041666666666664,
+    "share_function_found": 0.96
+  },
+  "tests_seed44_step200": {
+    "replies": 500,
+    "asserts_per_reply": 0.948,
+    "share_with_asserts": 0.938,
+    "share_hit_limit": 0.042,
+    "mean_tokens": 181.932,
+    "tokens_after_function": 42.993788819875775,
+    "share_function_found": 0.966
+  },
+  "votes_seed42_step100": {
+    "replies": 500,
+    "asserts_per_reply": 1.214,
+    "share_with_asserts": 0.9,
+    "share_hit_limit": 0.23,
+    "mean_tokens": 328.818,
+    "tokens_after_function": 155.2799043062201,
+    "share_function_found": 0.836
+  },
+  "votes_seed42_step200": {
+    "replies": 500,
+    "asserts_per_reply": 1.114,
+    "share_with_asserts": 0.844,
+    "share_hit_limit": 0.22,
+    "mean_tokens": 347.024,
+    "tokens_after_function": 186.09263657957246,
+    "share_function_found": 0.842
+  },
+  "votes_seed43_step100": {
+    "replies": 500,
+    "asserts_per_reply": 1.284,
+    "share_with_asserts": 0.914,
+    "share_hit_limit": 0.164,
+    "mean_tokens": 304.03,
+    "tokens_after_function": 157.94954128440367,
+    "share_function_found": 0.872
+  },
+  "votes_seed43_step200": {
+    "replies": 500,
+    "asserts_per_reply": 1.304,
+    "share_with_asserts": 0.886,
+    "share_hit_limit": 0.166,
+    "mean_tokens": 346.118,
+    "tokens_after_function": 200.94723618090453,
+    "share_function_found": 0.796
+  },
+  "votes_seed44_step100": {
+    "replies": 500,
+    "asserts_per_reply": 1.176,
+    "share_with_asserts": 0.716,
+    "share_hit_limit": 0.552,
+    "mean_tokens": 457.048,
+    "tokens_after_function": 199.47806004618937,
+    "share_function_found": 0.866
+  },
+  "votes_seed44_step200": {
+    "replies": 500,
+    "asserts_per_reply": 1.194,
+    "share_with_asserts": 0.898,
+    "share_hit_limit": 0.304,
+    "mean_tokens": 399.814,
+    "tokens_after_function": 210.12938596491227,
+    "share_function_found": 0.912
+  }
+}

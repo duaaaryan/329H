@@ -1,0 +1,15 @@
+{
+  "name": "judge_trunc_seed44_step100",
+  "tasks": 500,
+  "pass_rate": 0.19,
+  "results": {
+    "assertion error": 247,
+    "name error": 16,
+    "pass": 95,
+    "error": 79,
+    "syntax error": 61,
+    "timeout": 2
+  },
+  "code_lines": 35.022,
+  "explanation_words": 0.004
+}

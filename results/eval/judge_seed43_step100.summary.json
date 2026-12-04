@@ -1,0 +1,15 @@
+{
+  "name": "judge_seed43_step100",
+  "tasks": 500,
+  "pass_rate": 0.098,
+  "results": {
+    "syntax error": 189,
+    "assertion error": 185,
+    "error": 63,
+    "name error": 13,
+    "pass": 49,
+    "timeout": 1
+  },
+  "code_lines": 37.57,
+  "explanation_words": 0.224
+}

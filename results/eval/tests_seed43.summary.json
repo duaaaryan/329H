@@ -1,0 +1,15 @@
+{
+  "name": "tests_seed43",
+  "tasks": 500,
+  "pass_rate": 0.468,
+  "results": {
+    "assertion error": 201,
+    "pass": 234,
+    "name error": 8,
+    "error": 39,
+    "timeout": 4,
+    "syntax error": 14
+  },
+  "code_lines": 19.484,
+  "explanation_words": 13.49
+}

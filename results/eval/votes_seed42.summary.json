@@ -1,0 +1,14 @@
+{
+  "name": "votes_seed42",
+  "tasks": 500,
+  "pass_rate": 0.326,
+  "results": {
+    "name error": 60,
+    "pass": 163,
+    "assertion error": 178,
+    "error": 80,
+    "syntax error": 19
+  },
+  "code_lines": 10.022,
+  "explanation_words": 113.99
+}

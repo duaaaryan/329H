@@ -6,6 +6,11 @@ results/analysis/*
 !results/analysis/figures/
 !results/analysis/figures/*.pdf
 !results/analysis/figures/*.png
+!results/analysis/*.json
+!results/analysis/function_only.jsonl
+!results/eval/
+results/eval/*
+!results/eval/*.summary.json
 logs/
 .DS_Store
 __pycache__/

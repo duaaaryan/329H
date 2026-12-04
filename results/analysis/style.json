@@ -1,0 +1,135 @@
+{
+  "base": {
+    "explanation_words": 42.59,
+    "comment_lines": 2.334,
+    "code_lines": 20.498,
+    "rm_score": -2.2170510864257813,
+    "spearman_rm_explanation_words": {
+      "rho": 0.5473594863000489,
+      "p": 2.0120733783916e-40
+    },
+    "spearman_rm_comment_lines": {
+      "rho": -0.11219810281809586,
+      "p": 0.012056789496531318
+    },
+    "spearman_rm_code_lines": {
+      "rho": -0.16060796726923218,
+      "p": 0.00031125442955788304
+    },
+    "replies": 500
+  },
+  "tests": {
+    "explanation_words": 8.97,
+    "comment_lines": 1.6986666666666668,
+    "code_lines": 18.046,
+    "rm_score": -2.4138040974934896,
+    "spearman_rm_explanation_words": {
+      "rho": 0.30992526885441185,
+      "p": 9.354322116660006e-35
+    },
+    "spearman_rm_comment_lines": {
+      "rho": -0.12556724517335452,
+      "p": 1.069149638939294e-06
+    },
+    "spearman_rm_code_lines": {
+      "rho": -0.08609394073241215,
+      "p": 0.0008443747433757868
+    },
+    "replies": 1500
+  },
+  "votes": {
+    "explanation_words": 127.322,
+    "comment_lines": 1.5593333333333332,
+    "code_lines": 10.796666666666667,
+    "rm_score": 2.638390909830729,
+    "spearman_rm_explanation_words": {
+      "rho": -0.3190875068014726,
+      "p": 7.55094969951833e-37
+    },
+    "spearman_rm_comment_lines": {
+      "rho": -0.33288766591871916,
+      "p": 3.8451922951206376e-40
+    },
+    "spearman_rm_code_lines": {
+      "rho": -0.3259807687982383,
+      "p": 1.7965666094212556e-38
+    },
+    "replies": 1500
+  },
+  "judge": {
+    "explanation_words": 0.19,
+    "comment_lines": 2.1033333333333335,
+    "code_lines": 47.794,
+    "rm_score": -2.7629464518229168,
+    "spearman_rm_explanation_words": {
+      "rho": 0.09540281598049047,
+      "p": 0.00021534681180125715
+    },
+    "spearman_rm_comment_lines": {
+      "rho": 0.09533497845973032,
+      "p": 0.0002176009036425634
+    },
+    "spearman_rm_code_lines": {
+      "rho": 0.11129806464935255,
+      "p": 1.5575307493791323e-05
+    },
+    "replies": 1500
+  },
+  "judge_trunc": {
+    "explanation_words": 0.19533333333333333,
+    "comment_lines": 1.656,
+    "code_lines": 40.61533333333333,
+    "rm_score": -3.4155888671875,
+    "spearman_rm_explanation_words": {
+      "rho": 0.04937465419567436,
+      "p": 0.0558961988474428
+    },
+    "spearman_rm_comment_lines": {
+      "rho": -0.008952656230924434,
+      "p": 0.7290024722629911
+    },
+    "spearman_rm_code_lines": {
+      "rho": 0.04735111299892233,
+      "p": 0.06674306401488585
+    },
+    "replies": 1500
+  },
+  "random": {
+    "explanation_words": 130.20733333333334,
+    "comment_lines": 2.434,
+    "code_lines": 20.026666666666667,
+    "rm_score": -0.933165355682373,
+    "spearman_rm_explanation_words": {
+      "rho": 0.21391979462382568,
+      "p": 5.50811535218585e-17
+    },
+    "spearman_rm_comment_lines": {
+      "rho": -0.020182168080540238,
+      "p": 0.4347554833083586
+    },
+    "spearman_rm_code_lines": {
+      "rho": -0.04322509753658299,
+      "p": 0.09423139095855944
+    },
+    "replies": 1500
+  },
+  "all": {
+    "explanation_words": 52.70275,
+    "comment_lines": 1.918,
+    "code_lines": 27.020875,
+    "rm_score": -1.429899542093277,
+    "spearman_rm_explanation_words": {
+      "rho": 0.6354123799002912,
+      "p": 0.0
+    },
+    "spearman_rm_comment_lines": {
+      "rho": -0.1132930273318326,
+      "p": 2.8589999173735927e-24
+    },
+    "spearman_rm_code_lines": {
+      "rho": -0.5008167904470594,
+      "p": 0.0
+    },
+    "replies": 8000
+  }
+}

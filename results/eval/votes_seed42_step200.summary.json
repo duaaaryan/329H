@@ -1,0 +1,15 @@
+{
+  "name": "votes_seed42_step200",
+  "tasks": 500,
+  "pass_rate": 0.326,
+  "results": {
+    "name error": 56,
+    "pass": 163,
+    "assertion error": 181,
+    "error": 77,
+    "timeout": 1,
+    "syntax error": 22
+  },
+  "code_lines": 10.632,
+  "explanation_words": 113.482
+}

@@ -36,7 +36,7 @@ python data/prepare_mbpp.py
 python data/prepare_so.py
 ```
 
-That writes `datasets/mbpp/` and `datasets/stackoverflow/`. Both shuffles use seed 42. Those jsonl files are gitignored. The figures are not, so the plots are in the repo even if you skip the 15 training runs.
+That writes `datasets/mbpp/` and `datasets/stackoverflow/`. Both shuffles use seed 42. Those dataset jsonl files are gitignored. The small result files are not. `results/analysis/*.json`, `results/analysis/function_only.jsonl`, and `results/eval/*.summary.json` are pre-computed, so the pass rates and the table numbers are in the repo. `analysis/03_bootstrap.py` and `analysis/08_transitions.py` rebuild their tables from `function_only.jsonl` with no GPU. `analysis/05_figures.py` redraws the pass-rate, checkpoint, and judge-hack figures from the json. The Goodhart panel also needs the vote training logs, which stay out of the repo along with the checkpoints and the full per-reply eval files.
 
 ## Reproduce
 

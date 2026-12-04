@@ -1,0 +1,14 @@
+{
+  "name": "judge_seed42",
+  "tasks": 500,
+  "pass_rate": 0.038,
+  "results": {
+    "syntax error": 310,
+    "error": 34,
+    "assertion error": 129,
+    "name error": 8,
+    "pass": 19
+  },
+  "code_lines": 48.53,
+  "explanation_words": 0.004
+}

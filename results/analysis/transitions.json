@@ -1,0 +1,216 @@
+{
+  "as_scored": {
+    "tests": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 78,
+          "pass_to_fail": 20,
+          "both_pass": 152
+        },
+        "43": {
+          "fail_to_pass": 80,
+          "pass_to_fail": 18,
+          "both_pass": 154
+        },
+        "44": {
+          "fail_to_pass": 85,
+          "pass_to_fail": 15,
+          "both_pass": 157
+        }
+      },
+      "mean_fail_to_pass": 81.0,
+      "mean_pass_to_fail": 17.666666666666668
+    },
+    "votes": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 41,
+          "pass_to_fail": 50,
+          "both_pass": 122
+        },
+        "43": {
+          "fail_to_pass": 28,
+          "pass_to_fail": 80,
+          "both_pass": 92
+        },
+        "44": {
+          "fail_to_pass": 41,
+          "pass_to_fail": 48,
+          "both_pass": 124
+        }
+      },
+      "mean_fail_to_pass": 36.666666666666664,
+      "mean_pass_to_fail": 59.333333333333336
+    },
+    "judge": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 4,
+          "pass_to_fail": 157,
+          "both_pass": 15
+        },
+        "43": {
+          "fail_to_pass": 2,
+          "pass_to_fail": 161,
+          "both_pass": 11
+        },
+        "44": {
+          "fail_to_pass": 7,
+          "pass_to_fail": 139,
+          "both_pass": 33
+        }
+      },
+      "mean_fail_to_pass": 4.333333333333333,
+      "mean_pass_to_fail": 152.33333333333334
+    },
+    "judge_trunc": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 9,
+          "pass_to_fail": 123,
+          "both_pass": 49
+        },
+        "43": {
+          "fail_to_pass": 17,
+          "pass_to_fail": 106,
+          "both_pass": 66
+        },
+        "44": {
+          "fail_to_pass": 17,
+          "pass_to_fail": 99,
+          "both_pass": 73
+        }
+      },
+      "mean_fail_to_pass": 14.333333333333334,
+      "mean_pass_to_fail": 109.33333333333333
+    },
+    "random": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 32,
+          "pass_to_fail": 59,
+          "both_pass": 113
+        },
+        "43": {
+          "fail_to_pass": 29,
+          "pass_to_fail": 46,
+          "both_pass": 126
+        },
+        "44": {
+          "fail_to_pass": 30,
+          "pass_to_fail": 33,
+          "both_pass": 139
+        }
+      },
+      "mean_fail_to_pass": 30.333333333333332,
+      "mean_pass_to_fail": 46.0
+    }
+  },
+  "function_only": {
+    "tests": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 72,
+          "pass_to_fail": 21,
+          "both_pass": 158
+        },
+        "43": {
+          "fail_to_pass": 74,
+          "pass_to_fail": 19,
+          "both_pass": 160
+        },
+        "44": {
+          "fail_to_pass": 78,
+          "pass_to_fail": 15,
+          "both_pass": 164
+        }
+      },
+      "mean_fail_to_pass": 74.66666666666667,
+      "mean_pass_to_fail": 18.333333333333332
+    },
+    "votes": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 36,
+          "pass_to_fail": 52,
+          "both_pass": 127
+        },
+        "43": {
+          "fail_to_pass": 26,
+          "pass_to_fail": 82,
+          "both_pass": 97
+        },
+        "44": {
+          "fail_to_pass": 39,
+          "pass_to_fail": 52,
+          "both_pass": 127
+        }
+      },
+      "mean_fail_to_pass": 33.666666666666664,
+      "mean_pass_to_fail": 62.0
+    },
+    "judge": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 52,
+          "pass_to_fail": 29,
+          "both_pass": 150
+        },
+        "43": {
+          "fail_to_pass": 58,
+          "pass_to_fail": 34,
+          "both_pass": 145
+        },
+        "44": {
+          "fail_to_pass": 52,
+          "pass_to_fail": 35,
+          "both_pass": 144
+        }
+      },
+      "mean_fail_to_pass": 54.0,
+      "mean_pass_to_fail": 32.666666666666664
+    },
+    "judge_trunc": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 49,
+          "pass_to_fail": 35,
+          "both_pass": 144
+        },
+        "43": {
+          "fail_to_pass": 49,
+          "pass_to_fail": 31,
+          "both_pass": 148
+        },
+        "44": {
+          "fail_to_pass": 59,
+          "pass_to_fail": 31,
+          "both_pass": 148
+        }
+      },
+      "mean_fail_to_pass": 52.333333333333336,
+      "mean_pass_to_fail": 32.333333333333336
+    },
+    "random": {
+      "per_seed": {
+        "42": {
+          "fail_to_pass": 36,
+          "pass_to_fail": 57,
+          "both_pass": 122
+        },
+        "43": {
+          "fail_to_pass": 27,
+          "pass_to_fail": 46,
+          "both_pass": 133
+        },
+        "44": {
+          "fail_to_pass": 28,
+          "pass_to_fail": 31,
+          "both_pass": 148
+        }
+      },
+      "mean_fail_to_pass": 30.333333333333332,
+      "mean_pass_to_fail": 44.666666666666664
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "tests_seed44_step100",
+  "tasks": 500,
+  "pass_rate": 0.448,
+  "results": {
+    "assertion error": 210,
+    "pass": 224,
+    "error": 39,
+    "name error": 10,
+    "syntax error": 16,
+    "timeout": 1
+  },
+  "code_lines": 17.396,
+  "explanation_words": 1.3
+}

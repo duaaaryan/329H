@@ -1,0 +1,15 @@
+{
+  "name": "random_seed44",
+  "tasks": 500,
+  "pass_rate": 0.338,
+  "results": {
+    "assertion error": 172,
+    "pass": 169,
+    "error": 68,
+    "name error": 42,
+    "syntax error": 46,
+    "timeout": 3
+  },
+  "code_lines": 15.334,
+  "explanation_words": 81.808
+}
