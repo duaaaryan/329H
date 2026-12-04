@@ -12,13 +12,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`.env` (not committed):
+`.env`:
 
 ```
 HF_ACCESS_TOKEN=hf_...
 ```
 
-Optional, if the weights are already on disk:
+Optional -- if the weights are already on disk:
 
 ```
 STUDENT_MODEL_ID=Qwen/Qwen3.5-2B
@@ -102,4 +102,8 @@ Figures are pdf and png in `results/analysis/figures/`. That folder also has `fi
 
 ## Layout
 
-`data/` builds the jsonl files. `environment/` is the sandbox and the code extractor. `models/grpo.py` trains the student. `models/reward_model/` is the vote model. `evaluations/` is the greedy test pass rate. `analysis/` is the tables and figures after that. `common.py` is the shared loaders.
+`data/` builds the jsonl files. `environment/` is the sandbox and the code extractor. 
+`models/grpo.py` trains the student. `models/reward_model/` is the vote model. 
+`evaluations/` is the greedy test pass rate. 
+`analysis/` is the tables and figures after that. 
+`common.py` is the shared loaders.
