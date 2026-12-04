@@ -1,6 +1,11 @@
 .env
 datasets/
-results/
+results/*
+!results/analysis/
+results/analysis/*
+!results/analysis/figures/
+!results/analysis/figures/*.pdf
+!results/analysis/figures/*.png
 logs/
 .DS_Store
 __pycache__/
