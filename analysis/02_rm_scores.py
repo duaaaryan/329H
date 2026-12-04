@@ -13,6 +13,7 @@ BATCH_SIZE = 16
 
 def load_rm():
 
+    """Load the vote-model checkpoint and return the model plus its tokenizer."""
     model = Reward_Model()
     ckpt = torch.load(RM_PATH, map_location="cpu")
     # old ckpt says language_model.layers, this transformers says model.layers
@@ -33,6 +34,7 @@ def load_rm():
 @torch.no_grad()
 def score(model, tok, questions, answers):
 
+    """Score question-answer pairs. Similar lengths go in the same batch."""
     texts = rm_texts(tok, questions, answers)
     order = np.argsort([len(t) for t in texts])   # similar lengths together, less padding
     scores = [None] * len(texts)

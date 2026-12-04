@@ -11,11 +11,13 @@ tasks = load_tasks()
 
 def n_tokens(texts):
     # retokenizing can be a token or two short, allow 2
+    """Token count of each string under the student tokenizer."""
     return [len(ids) for ids in tok(texts, add_special_tokens=False)["input_ids"]]
 
 
 def measure(replies, task_list):
 
+    """Asserts, how often a reply hits the token cap, and how much text follows the function."""
     tokens = n_tokens(replies)
     after = [text_after_function(r, t) for r, t in zip(replies, task_list)]
     found = [a for a in after if a is not None]

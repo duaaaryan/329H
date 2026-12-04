@@ -20,6 +20,7 @@ def matrix(arm, col):
 
     # base is one run, compared against every seed
 
+    """One row per seed, one column per task, 1 if that run passed."""
     names = ["base"] * len(SEEDS) if arm == "base" else [f"{arm}_seed{s}" for s in SEEDS]
     return np.array([[passed[(n, col)][t] for t in task_ids] for n in names], dtype=float)
 

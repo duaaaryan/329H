@@ -11,6 +11,7 @@ longer = np.array([1.0 if r["chars_best"] > r["chars_worst"] else 0.5 if r["char
 
 
 def wilson(p, n, z=1.96):
+    """Wilson interval for a proportion."""
     c = (p + z * z / (2 * n)) / (1 + z * z / n)
 
     h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)

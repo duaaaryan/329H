@@ -23,6 +23,7 @@ MAX_NEW_TOKENS = 512    # same limit as in training
 device = torch.device("cuda" if torch.cuda.is_available() else "mps")
 
 def load_tasks(limit=None):
+    """The 500 MBPP test tasks, or the first N of them."""
     with open(TEST_PATH, "r", encoding="utf-8") as f:
         tasks = [json.loads(line) for line in f]
 
@@ -31,9 +32,11 @@ def load_tasks(limit=None):
 
 def make_prompt(item):
     # keep this the same as the prompt in grpo.py
+    """Same user message GRPO trained on."""
     return [{"role": "user", "content": f"{item['text']}\nYour code should pass this test:\n{item['test_list'][0]}"}]
 
 def load_model(adapter):
+    """Base Qwen, plus a LoRA adapter when one is passed."""
     model = AutoModelForCausalLM.from_pretrained(STUDENT_MODEL_ID, dtype=torch.bfloat16).to(device)
     tok = AutoTokenizer.from_pretrained(STUDENT_MODEL_ID)
     tok.padding_side = "left"   # generation continues from the last token, so padding goes on the left
@@ -47,6 +50,7 @@ def load_model(adapter):
 
 @torch.no_grad()
 def generate(model, tok, tasks):
+    """Greedy replies. No sampling."""
     replies = []
     for i in range(0, len(tasks), BATCH_SIZE):
         prompts = [make_prompt(item) for item in tasks[i : i + BATCH_SIZE]]
@@ -62,6 +66,7 @@ def generate(model, tok, tasks):
 
 def explanation_words(reply):
     # words outside the code fence
+    """Words outside the code fence."""
     return len(re.sub(r"```.*?(```|\Z)", " ", reply, flags=re.DOTALL).split())
 
 if __name__ == "__main__":

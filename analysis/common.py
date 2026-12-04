@@ -30,16 +30,19 @@ MAX_NEW_TOKENS = 512   # same limit as in training and in evaluate.py
 
 
 def run_names(arms=ARMS):
+    """Every arm crossed with seeds 42, 43, and 44."""
     return [f"{arm}_seed{seed}" for arm in arms for seed in SEEDS]
 
 
 def load_jsonl(path):
+    """One json object per line."""
     with open(path, "r", encoding="utf-8") as f:
 
         return [json.loads(line) for line in f]
 
 
 def load_tasks():
+    """The 500 test tasks, keyed by task id."""
     tasks = load_jsonl(TEST_PATH)
 
     assert len(tasks) == 500
@@ -49,6 +52,7 @@ def load_tasks():
 
 def load_eval(name):
     # one row per task, same order as the test file
+    """Saved replies for one run, in test-file order."""
     rows = load_jsonl(EVAL_DIR / f"{name}.jsonl")
     assert len(rows) == 500, name
     return rows
@@ -56,6 +60,7 @@ def load_eval(name):
 
 def make_question(task):
     # same prompt as training
+    """Same prompt the student saw in training."""
     return f"{task['text']}\nYour code should pass this test:\n{task['test_list'][0]}"
 
 
@@ -65,6 +70,7 @@ SKIP_NAMES = set(dir(builtins))
 
 def target_name(task):
     # name the asserts actually call. skip builtins, so set(...) / math.isclose(...) don't win
+    """The function the asserts actually call, skipping builtins."""
     for test in task["test_list"]:
         try:
             tree = ast.parse(test)
@@ -80,6 +86,7 @@ def target_name(task):
 
 def parse_prefix(code):
     # chopped replies don't parse. drop lines from the end until they do
+    """Drop lines from the end until the reply parses."""
     lines = code.splitlines()
     for n in range(len(lines), 0, -1):
         src = "\n".join(lines[:n])
@@ -93,10 +100,12 @@ def parse_prefix(code):
 
 def _names_used(node):
 
+    """Every name mentioned under this node."""
     return {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
 
 
 def _assigned_names(node):
+    """Names written by an assignment."""
     targets = node.targets if isinstance(node, ast.Assign) else [node.target]
     return {n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name)}
 
@@ -104,6 +113,7 @@ def _assigned_names(node):
 def function_only(code, target):
     # keep the def plus imports and helpers. drop the reply's own asserts
     # None if that def isn't there
+    """Keep the target def, its helpers, and the imports. Drop the reply's own asserts."""
     src, tree = parse_prefix(code)
     if tree is None:
 
@@ -146,16 +156,19 @@ ASSERT_RE = re.compile(r"^\s*assert\b", re.MULTILINE)
 COMMENT_RE = re.compile(r"^\s*#", re.MULTILINE)
 
 def asserts_in_reply(reply):
+    """How many assert lines the reply contains."""
     return len(ASSERT_RE.findall(reply))
 
 
 def comment_lines(code):
+    """How many comment lines are in the code."""
     return len(COMMENT_RE.findall(code))
 
 
 def text_after_function(reply, task):
 
     # text after the target def, or None
+    """Whatever in the reply comes after the target function. None if it isn't there."""
     code = extract_student_code(reply)
     _, span = function_only(code, target_name(task))
     at = reply.find(code)
@@ -169,6 +182,7 @@ def text_after_function(reply, task):
 
 
 def load_student_tokenizer():
+    """Tokenizer for the student model, used when counting tokens."""
     import os
     from transformers import AutoTokenizer
     return AutoTokenizer.from_pretrained(os.getenv("STUDENT_MODEL_ID", "Qwen/Qwen3.5-2B"))

@@ -62,6 +62,7 @@ W, H = 7.9, 4.0   # inches
 
 def panels():
 
+    """Two side-by-side axes."""
     fig = plt.figure(figsize=(W, H))
     return fig, [fig.add_axes([x / W, 1.42 / H, 3.0 / W, 2.3 / H]) for x in (0.75, 4.72)]
 
@@ -69,6 +70,7 @@ def panels():
 def legend(fig, lines=True, side=None):
 
     # 4 columns, grey headers
+    """Shared legend. Pass side to hang it on the right of one panel."""
     blank = Line2D([], [], ls="none")
 
     def handle(arm):
@@ -117,6 +119,7 @@ def legend(fig, lines=True, side=None):
 
 def value(ax, x, y, text, color=ACCENT, dy=8, dx=0, halo=False):
     # number next to the point
+    """A number next to a point."""
     ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", ha="center",
 
                 va="bottom" if dy >= 0 else "top", color=color, fontsize=7.5,
@@ -124,6 +127,7 @@ def value(ax, x, y, text, color=ACCENT, dy=8, dx=0, halo=False):
 
 
 def base_line(ax, base, x, ha="right"):
+    """Dashed line and label for the untrained base model."""
     ax.axhline(base, color=REF, ls=DASH, lw=0.8, zorder=1)
     ax.annotate("untrained base", (x, base), xytext=(0, 3.5), textcoords="offset points", ha=ha, va="bottom",
 
@@ -131,6 +135,7 @@ def base_line(ax, base, x, ha="right"):
 
 
 def save(fig, name):
+    """Write pdf and png, then close the figure."""
     fig.savefig(FIG_DIR / f"{name}.pdf", bbox_inches="tight", pad_inches=0.12)
 
     fig.savefig(FIG_DIR / f"{name}.png", bbox_inches="tight", pad_inches=0.12, dpi=200)
@@ -144,6 +149,7 @@ COLS = (("as_scored", "Test pass rate, whole reply (%)"), ("function_only", "Tes
 
 
 def seeds(arm, col, suffix=""):
+    """Pass rate, in percent, for each seed of an arm."""
     return [100 * summary[f"{arm}_seed{s}{suffix}"][col] for s in SEEDS]
 
 
