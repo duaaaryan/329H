@@ -1,0 +1,14 @@
+torch==2.13.0
+transformers==5.6.2
+peft==0.19.1
+trl==1.17.1
+datasets==5.1.0
+numpy==2.2.6
+matplotlib==3.10.7
+scipy==1.17.0
+pandas==2.3.3
+pyarrow==26.0.0
+python-dotenv==1.1.1
+huggingface_hub==1.33.0
+tqdm==4.67.1
+pytest==9.0.2
