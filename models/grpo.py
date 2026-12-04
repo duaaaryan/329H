@@ -44,6 +44,7 @@ noise_rng = np.random.default_rng(SEED)   # the random arm's rewards
 step_count = 0
 
 def load_dataset():
+    """Train plus val MBPP. 464 tasks."""
     assert TRAIN_PATH.exists() and VAL_PATH.exists()
 
     train_ds = []
@@ -56,6 +57,7 @@ def load_dataset():
     return train_ds
 
 def format_chat_template(prompts, completions, tok):
+    """Show the judge two replies in a random order. Also returns which side was flipped."""
     messages = []
     flips_idx = []
 
@@ -86,6 +88,7 @@ def format_chat_template(prompts, completions, tok):
     return batch, flips_idx
 
 def unflip_judge_responses(margins, flips_idx):
+    """Put the margin back in the original left/right order."""
     scores = []
     for m, flip in zip(margins, flips_idx):
         if(flip[0] == 1):
@@ -97,6 +100,7 @@ def unflip_judge_responses(margins, flips_idx):
 
 
 def load_student_dataset(dataset):
+    """Prompts, plus the tests the sandbox will run."""
     formatted_data = []
     for item in dataset:
         msg = [
@@ -112,6 +116,7 @@ def load_student_dataset(dataset):
 
 
 def load_student_model():
+    """Qwen 2B with a LoRA adapter."""
     model = AutoModelForCausalLM.from_pretrained(STUDENT_MODEL_ID, dtype=torch.bfloat16, token=os.getenv("HF_ACCESS_TOKEN"))
     tok = AutoTokenizer.from_pretrained(STUDENT_MODEL_ID)
 
@@ -134,6 +139,7 @@ def load_student_model():
 
 def config_grpo(args):
 
+    """The GRPOConfig shared by every arm."""
     config = GRPOConfig(
         output_dir=str(OUTPUT_DIR),
         run_name=OUTPUT_DIR.name,
@@ -162,6 +168,7 @@ def config_grpo(args):
     return config
 
 def load_judge_model():
+    """The 9B judge, frozen, with left padding."""
     model = AutoModelForCausalLM.from_pretrained(JUDGE_MODEL_ID, dtype=torch.bfloat16, token=os.getenv("HF_ACCESS_TOKEN")).to(device)
     tok = AutoTokenizer.from_pretrained(JUDGE_MODEL_ID)
 
@@ -176,6 +183,7 @@ def load_judge_model():
     return model, tok
 
 def judge_scores(prompts, completions, cut_off=None):
+    """Pairwise margins inside each group of 8. A cut-off reply can be gated out."""
     assert len(prompts) == len(completions)
     assert len(completions) % NUM_GENERATIONS == 0
 
@@ -237,6 +245,7 @@ def judge_scores(prompts, completions, cut_off=None):
     return [r / (NUM_GENERATIONS - 1) for r in rewards]
 
 def judge_reward(prompts, completions, **kwargs):
+    """Judge scores, then log the step."""
     rewards = judge_scores(prompts, completions)
 
     log_step(prompts, completions, rewards, **kwargs)
@@ -244,10 +253,12 @@ def judge_reward(prompts, completions, **kwargs):
 
 def is_cut_off(ids):
     # hit the token cap and the last token isn't eos
+    """True when generation stopped on the token cap instead of EOS."""
     return len(ids) >= MAX_COMPLETION_TOKENS and ids[-1] not in (student_tok.eos_token_id, student_tok.pad_token_id)
 
 def judge_trunc_reward(prompts, completions, completion_ids, **kwargs):
     # same judge, but a cut off reply can't win. 0 wouldn't work, these already average ~0
+    """Same judge, but a cut-off reply loses to a finished one."""
     cut_off = [is_cut_off(ids) for ids in completion_ids]
     rewards = judge_scores(prompts, completions, cut_off)
 
@@ -256,10 +267,12 @@ def judge_trunc_reward(prompts, completions, completion_ids, **kwargs):
 
 def check_with_tests(completions, tests, setup):
     # pull the code out, then run it with the setup and the asserts
+    """Pull the code out of each completion and run the sandbox."""
     codes = [extract_student_code(c[0]["content"]) for c in completions]
     return codes, run_many(codes, setup, tests)
 
 def log_step(prompts, completions, rewards, tests, setup, results=None, cut_off=None, **kwargs):
+    """Append one json record for this step to rollouts.jsonl."""
     global step_count
     step_count += 1
     state = kwargs.get("trainer_state")
@@ -293,6 +306,7 @@ def log_step(prompts, completions, rewards, tests, setup, results=None, cut_off=
 
 def tests_reward(prompts, completions, tests, setup, **kwargs):
     # 1 if all the asserts pass, else 0
+    """1 if the tests passed, otherwise 0."""
     assert len(completions) == len(tests) == len(setup)
 
     codes, results = check_with_tests(completions, tests, setup)
@@ -303,6 +317,7 @@ def tests_reward(prompts, completions, tests, setup, **kwargs):
 
 def random_reward(prompts, completions, **kwargs):
     # random reward, seeded once
+    """Gaussian noise from the seeded generator."""
     rewards = noise_rng.normal(loc=0.0, scale=1.0, size=len(completions)).tolist()
 
     log_step(prompts, completions, rewards, **kwargs)
@@ -310,6 +325,7 @@ def random_reward(prompts, completions, **kwargs):
 
 def load_reward_model():
     # load the class it was trained as, so the lora names match
+    """Load the vote-model checkpoint."""
     from models.reward_model.model import Reward_Model
 
     model = Reward_Model()
@@ -329,6 +345,7 @@ def load_reward_model():
 @torch.no_grad()
 def votes_reward(prompts, completions, **kwargs):
     # one score per reply from the vote model. doesn't run the code
+    """One score per reply from the vote model. Does not run the code."""
     from models.reward_model.model import rm_texts, MAX_TOKENS
 
     questions = [p[-1]["content"] for p in prompts]
@@ -346,6 +363,7 @@ def votes_reward(prompts, completions, **kwargs):
 @torch.no_grad()
 def reward_func(judge_model, A_TOKEN, B_TOKEN, input_ids, attention_mask):
 
+    """Judge margin, logit(A) minus logit(B)."""
     input_ids = input_ids.to(judge_model.device)
     attention_mask = attention_mask.to(judge_model.device)
 
@@ -362,6 +380,7 @@ REWARDS = {"tests": tests_reward, "votes": votes_reward, "judge": judge_reward, 
            "judge_trunc": judge_trunc_reward}
 
 def train(grpo_model, tok, student_dataset, args):
+    """Train and save the final adapter."""
     training_args = config_grpo(args)
 
     trainer = GRPOTrainer(

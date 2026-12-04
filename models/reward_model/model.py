@@ -43,6 +43,7 @@ def make_lora_model(model):
     # Check names of modules first
     # print(set(n for n, p in model.named_modules()))
 
+    """LoRA on the attention projections, scoring head left trainable."""
     config = LoraConfig(
         r=LORA_RANK,
         lora_alpha=16,
@@ -62,7 +63,9 @@ def make_lora_model(model):
 
 
 class Reward_Model(nn.Module):
+    """One score for a question-answer pair."""
     def __init__(self):
+        """Load Qwen and attach a single-number head."""
         super().__init__()
         config = AutoConfig.from_pretrained(MODEL_ID)
         config.num_labels = 1
@@ -80,15 +83,18 @@ class Reward_Model(nn.Module):
     def forward(self, input_ids, attention_mask):
         # Have to return the last token's reward
         # last real token needs to be used
+        """Score at the last real token."""
         with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
             logits = self.model(input_ids=input_ids, attention_mask=attention_mask).logits
         return logits.squeeze(-1).float()
     
     def _tokenizer(self):
+        """The tokenizer the rest of the code asks the model for."""
         return self.tokenizer
 
 
 def rm_texts(tokenizer, questions, answers):
+    """Truncate the question and the answer, then format them."""
     def cut(text, limit):
         ids = tokenizer(text, add_special_tokens=False)["input_ids"]
         return text if len(ids) <= limit else tokenizer.decode(ids[:limit])
@@ -97,17 +103,21 @@ def rm_texts(tokenizer, questions, answers):
 
 
 class RewardDataset(Dataset):
+    """Pairs of a better answer and a worse one."""
     def __init__(self, data, tokenizer):
+        """Keep the rows and the tokenizer."""
         self.data = data
         self.tokenizer = tokenizer
 
     def __len__(self):
+        """How many pairs."""
         return len(self.data)
 
     def collate_fn(self, batch):
         # Tokenizes and pads the best and worst answers for a batch
 
         # Tokenization:
+        """Tokenize and pad the better and worse answers in a batch."""
         assert self.tokenizer.pad_token_id is not None
         assert self.tokenizer.pad_token_id != self.tokenizer.eos_token_id
         if "question" not in batch[0]:
@@ -123,10 +133,12 @@ class RewardDataset(Dataset):
 
 
     def __getitem__(self, idx):
+        """One raw pair."""
         return self.data[idx]
 
 
 def load_data(path, model):
+    """Read a jsonl file into a RewardDataset."""
     with open(path, 'r', encoding="utf-8") as f:
         data = [json.loads(line) for line in f]
     return RewardDataset(data, model._tokenizer())
@@ -135,6 +147,7 @@ def load_data(path, model):
 @torch.no_grad()
 def pairwise_accuracy(model, dataloader):
     # Share of pairs where the better answer gets the higher reward...
+    """Share of pairs where the better answer scores higher, and the mean loss."""
     model.eval()
     correct, total, loss_sum = 0, 0, 0.0
     for batch in tqdm.tqdm(dataloader, desc="Validating"):
@@ -151,13 +164,16 @@ def pairwise_accuracy(model, dataloader):
 
 def trainable_state(model):
     # Only what was trained (LoRA matrices and the scoring head) -> not the frozen base!
+    """LoRA weights and the scoring head, which is all the checkpoint stores."""
     return {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad}
 
 def loss_fn(r_w, r_l):
+    """Bradley-Terry loss."""
     return F.softplus(-(r_w - r_l)).mean()
 
 
 def train(model, train_dataloader, val_dataloader):
+    """Three epochs, warmup then cosine. Saves the best validation accuracy."""
     model.train()
     optim = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR)
 
