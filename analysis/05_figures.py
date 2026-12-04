@@ -66,7 +66,7 @@ def panels():
     return fig, [fig.add_axes([x / W, 1.42 / H, 3.0 / W, 2.3 / H]) for x in (0.75, 4.72)]
 
 
-def legend(fig, lines=True, compact=False):
+def legend(fig, lines=True, side=None):
 
     # 4 columns, grey headers
     blank = Line2D([], [], ls="none")
@@ -84,22 +84,31 @@ def legend(fig, lines=True, compact=False):
 
             ("Control", [("random", "Random reward")])]
 
-    if compact:   # one panel, two columns
+    if side is not None:   # one panel: stack the groups to the right of it
         cols = [cols[0], ("Other rewards", cols[1][1] + cols[2][1] + cols[3][1])]
-    rows = 1 + max(len(arms) for _, arms in cols)
+        handles, labels = [], []
+        for head, arms in cols:
+            if handles:
+                handles.append(blank)
+                labels.append("")
+            handles += [blank] + [handle(a) for a, _ in arms]
+            labels += [head] + [l for _, l in arms]
+        leg = side.legend(handles, labels, loc="center left", bbox_to_anchor=(1.07, 0.5), handlelength=1.2,
+                          handletextpad=0.6, labelspacing=0.5, borderaxespad=0)
+    else:
+        rows = 1 + max(len(arms) for _, arms in cols)
+        handles, labels = [], []
+        for head, arms in cols:
+            entries = [(blank, head)] + [(handle(a), l) for a, l in arms]
+            entries += [(blank, "")] * (rows - len(entries))
+            handles += [h for h, _ in entries]
+            labels += [l for _, l in entries]
+        leg = fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.84 / fig.get_figheight()), ncol=len(cols),
+                         handlelength=2.2 if lines else 1.2, columnspacing=2.6, handletextpad=0.6, labelspacing=0.45, borderaxespad=0)
 
-    handles, labels = [], []
-    for head, arms in cols:
-        entries = [(blank, head)] + [(handle(a), l) for a, l in arms]
-
-        entries += [(blank, "")] * (rows - len(entries))
-        handles += [h for h, _ in entries]
-        labels += [l for _, l in entries]
-    leg = fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.84 / fig.get_figheight()), ncol=len(cols),
-                     handlelength=2.2 if lines else 1.2, columnspacing=2.6, handletextpad=0.6, labelspacing=0.45, borderaxespad=0)
-
-    for i, t in enumerate(leg.get_texts()):
-        if i % rows == 0:
+    heads = {head for head, _ in cols}
+    for t in leg.get_texts():
+        if t.get_text() in heads:
             t.set_color(HEAD)
             t.set_fontsize(7.2)
         if t.get_text() == "Judge":
@@ -139,9 +148,9 @@ def seeds(arm, col, suffix=""):
 
 
 # pass rate, whole reply vs function only
-fw, fh = 4.5, 4.05
+fw, fh = 5.5, 3.1   # legend sits to the right, so the whole thing is one text column wide
 fig = plt.figure(figsize=(fw, fh))
-ax = fig.add_axes([0.75 / fw, 1.42 / fh, 3.3 / fw, 2.4 / fh])
+ax = fig.add_axes([0.7 / fw, 0.58 / fh, 2.95 / fw, 2.4 / fh])
 
 ax.grid(axis="x")
 
@@ -164,7 +173,7 @@ ax.set_yticks(range(20, 51, 10))
 ax.set_xlabel("Test pass rate, whole reply (%)")
 ax.set_ylabel("Test pass rate, function only (%)")
 
-legend(fig, lines=False, compact=True)
+legend(fig, lines=False, side=ax)
 save(fig, "fig_pass_rate")
 
 
