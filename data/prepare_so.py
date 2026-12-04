@@ -18,6 +18,7 @@ from environment.extract import extract_code, python_score, format_answer
 load_dotenv()
 
 def make_pairs(ds):
+    """Keep questions whose best and worst Python answers are far enough apart."""
     valid_data = {}
     for row in tqdm.tqdm(ds):
         qid = row["qid"]
@@ -42,12 +43,14 @@ def make_pairs(ds):
     return list(valid_data.items())
 
 def write_pairs(pairs, path):
+    """Write those pairs as jsonl."""
     with open(path, "w") as f:
         for qid, (question, best, worst, reward_w, reward_l) in pairs:
             f.write(json.dumps({"qid": qid, "question": question, "best": best, "worst": worst, "reward_w": reward_w, "reward_l": reward_l}) + "\n")
 
 # Have to make a pairwise dataset using best and worst answers for each question
 def prepare_dataset():
+    """Download the Stack Overflow files and split them into train, val, and test."""
     repo = "HuggingFaceH4/stack-exchange-preferences"
     all_files = list_repo_files(repo, repo_type="dataset")
     all_files = [f for f in all_files if "stackoverflow" in f.lower() and "of" in f] 

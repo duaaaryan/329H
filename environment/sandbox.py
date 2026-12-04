@@ -11,11 +11,13 @@ CPU_TIMEOUT = 6 # 6 seconds
 SANDBOX_WORKERS = 12
 
 def _set_limits(max_mem_bytes, max_cpu_sec):
+    """Cap CPU, and memory on Linux, for one test process."""
     if(sys.platform != "darwin"):
         resource.setrlimit(resource.RLIMIT_AS, (max_mem_bytes, max_mem_bytes))
     resource.setrlimit(resource.RLIMIT_CPU, (max_cpu_sec, max_cpu_sec))
 
 def run_one(item):
+    """Run one snippet in a temp file and return a short label."""
     _, code, setup, tests = item
     # First make temp folder to run this subprocess:
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -55,6 +57,7 @@ def run_one(item):
 
 def run_batch(batch):
     # Have to run in parallel -> ThreadPoolExecutor
+    """Run a batch of snippets on a thread pool."""
     with ThreadPoolExecutor(max_workers=56) as executor: # A100 has 64 threads
         results = {executor.submit(run_one, item): item for item in batch}
         
@@ -67,11 +70,13 @@ def run_batch(batch):
 
 def run_tests(code, setup, tests):
     # run code + setup + asserts. "pass" means they all held
+    """Run setup, code, and asserts. Returns whether they passed and why."""
     result = run_one((None, code, setup, tests))
     return result == "pass", result
 
 def run_many(codes, setups, tests):
     # each call is already its own process, so threads are enough
+    """run_tests over a list. One process per item."""
     with ThreadPoolExecutor(max_workers=SANDBOX_WORKERS) as pool:
         return list(pool.map(run_tests, codes, setups, tests))
 

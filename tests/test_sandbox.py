@@ -7,6 +7,7 @@ import environment.sandbox as sandbox
 from environment.extract import strip_tests, extract_student_code
 
 def test_sandbox():
+    """Official MBPP solutions should almost all pass."""
     total_passed = 0
 
     with open("datasets/mbpp_sandbox.jsonl", "r") as f:
@@ -23,6 +24,7 @@ def test_sandbox():
     assert acc > 0.99, f"Accuracy: {acc}"
 
 def test_inf_loop_timeout():
+    """An infinite loop is stopped and labeled timeout."""
     code = "while(True):\r\n    pass"
     test_list = ["assert min_sum_path([[ 2 ], [3, 9 ], [1, 6, 7 ]]) == 6","assert min_sum_path([[ 2 ], [3, 7 ], [8, 5, 6 ]]) == 10 ","assert min_sum_path([[ 3 ], [6, 4 ], [5, 2, 7 ]]) == 9"]
     test_setup_code = ""
@@ -31,12 +33,14 @@ def test_inf_loop_timeout():
     assert result == "timeout"
 
 def test_wrong_answer_fails():
+    """A wrong return is an assertion error, and a missing name is a name error."""
     tests = ["assert add(1, 2) == 3", "assert add(2, 2) == 4"]
     assert sandbox.run_tests("def add(a, b):\n    return a + b", "", tests) == (True, "pass")
     assert sandbox.run_tests("def add(a, b):\n    return a - b", "", tests) == (False, "assertion error")
     assert sandbox.run_tests("", "", tests) == (False, "name error")
 
 def test_extract_student_code():
+    """Prefer the block that defines a function, including one that was cut off."""
     reply = "Here it is:\n```python\ndef f():\n    return 1\n```\nExample:\n```python\nprint(f())\n```"
     assert extract_student_code(reply) == "def f():\n    return 1"
     assert extract_student_code("def f():\n    return 1") == "def f():\n    return 1"

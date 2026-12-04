@@ -27,6 +27,7 @@ PY_RE = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in PY_STRONG + PY_LIB
 
 def extract_code(html_text):
     # Have to clean up stuff like &lt;, &gt; and &quot
+    """Pull the code tags out of a post and unescape the HTML."""
     parsed = re.findall(r"<code>(.*?)</code>", html_text, re.DOTALL)
     parsed = [p.strip() for p in parsed if p.strip()]
     result = "\n".join(parsed)
@@ -34,12 +35,14 @@ def extract_code(html_text):
     return result
 
 def python_score(text):
+    """How many Python markers show up in a snippet."""
     return sum(bool(p.search(text)) for p in PY_RE)
 
 
 
 def strip_tests(answer):
     # Remove assert statements:
+    """Drop assert and print calls so the answer is what remains."""
     cleaned = re.sub(
         r'assert\s+.*?\s*==\s*(?:(?!</code>|\n).)*', 
         '', 
@@ -55,9 +58,11 @@ def strip_tests(answer):
     return cleaned
 
 def replace_empty_code_xmls(answer):
+    """Remove code tags that have nothing in them."""
     return re.sub(r'<code>\s*</code>', '', answer)
 
 def format_answer(answer):
+    """Turn Stack Overflow code tags into markdown fences."""
     cleaned_answer = html.unescape(answer.strip())
     empty_code_xmls_removed = replace_empty_code_xmls(cleaned_answer)
     stripped_answer = "".join(empty_code_xmls_removed.replace("<pre><code>", "```python\n").replace("</code></pre>", "\n```").replace("<code>", "```").replace("</code>", "```").replace("<pre>", "").replace("</pre>", ""))
@@ -68,6 +73,7 @@ def format_answer(answer):
 RM_TEMPLATE = "Question: {question}\n\nAnswer: {answer}"
 
 def format_rm_input(question, answer):
+    """Question and answer in the one layout the reward model was trained on."""
     return RM_TEMPLATE.format(question=question.strip(), answer=answer.strip())
 
 
@@ -75,6 +81,7 @@ def format_rm_input(question, answer):
 FENCE_RE = re.compile(r"```[ \t]*([\w+#.-]*)[^\n]*\n(.*?)(?:```|\Z)", re.DOTALL)
 
 def extract_student_code(reply):
+    """The Python block from a reply. An unclosed fence still counts."""
     blocks = FENCE_RE.findall(reply)
     # No fence at all -> the whole reply "should" be thecode
     if not blocks:
